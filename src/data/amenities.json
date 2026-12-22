@@ -1,0 +1,169 @@
+[
+ {
+  "id": "amenity-01",
+  "name": "Amenity Space 01",
+  "areaSqM": 923.782,
+  "areaSqFt": 9943,
+  "description": "Amenity Space 01 as shown in the proposed residential layout (Final Sanction Layout No. ADTP/TP/2022/1243, dated 29/03/2022).",
+  "polygon": [
+   [
+    1535,
+    562
+   ],
+   [
+    1612,
+    548
+   ],
+   [
+    1648,
+    602
+   ],
+   [
+    1634,
+    700
+   ],
+   [
+    1642,
+    790
+   ],
+   [
+    1596,
+    854
+   ],
+   [
+    1548,
+    858
+   ],
+   [
+    1520,
+    782
+   ],
+   [
+    1524,
+    680
+   ]
+  ],
+  "images": [
+   "img-3-vithoba-garden-monument-and-park-life"
+  ],
+  "crop": {
+   "left": 1496,
+   "top": 524,
+   "width": 176,
+   "height": 358
+  },
+  "cutout": "/generated/amenities/amenity-01.webp",
+  "centroid": {
+   "x": 1584,
+   "y": 708
+  },
+  "verificationStatus": "pdf-text-layer"
+ },
+ {
+  "id": "amenity-02",
+  "name": "Amenity Space 02",
+  "areaSqM": 1218.22,
+  "areaSqFt": 13113,
+  "description": "Amenity Space 02 as shown in the proposed residential layout (Final Sanction Layout No. ADTP/TP/2022/1243, dated 29/03/2022).",
+  "polygon": [
+   [
+    2048,
+    560
+   ],
+   [
+    2262,
+    550
+   ],
+   [
+    2372,
+    578
+   ],
+   [
+    2396,
+    650
+   ],
+   [
+    2338,
+    722
+   ],
+   [
+    2144,
+    726
+   ],
+   [
+    2056,
+    666
+   ]
+  ],
+  "images": [
+   "img-7-sunny-community-park-outdoor-gym",
+   "img-6-lively-children-s-playground-in-a-garden-park"
+  ],
+  "crop": {
+   "left": 2024,
+   "top": 526,
+   "width": 396,
+   "height": 224
+  },
+  "cutout": "/generated/amenities/amenity-02.webp",
+  "centroid": {
+   "x": 2231,
+   "y": 636
+  },
+  "verificationStatus": "pdf-text-layer"
+ },
+ {
+  "id": "open-space",
+  "name": "Open Space",
+  "areaSqM": 2170.419,
+  "areaSqFt": 23362,
+  "description": "Open Space as shown in the proposed residential layout (Final Sanction Layout No. ADTP/TP/2022/1243, dated 29/03/2022).",
+  "polygon": [
+   [
+    2082,
+    782
+   ],
+   [
+    2262,
+    762
+   ],
+   [
+    2428,
+    802
+   ],
+   [
+    2448,
+    920
+   ],
+   [
+    2376,
+    1000
+   ],
+   [
+    2124,
+    996
+   ],
+   [
+    2066,
+    904
+   ]
+  ],
+  "images": [
+   "img-10-sunlit-temple-garden-park",
+   "img-11-golden-afternoon-in-a-community-garden",
+   "img-4-palm-garden-stage-and-temple"
+  ],
+  "crop": {
+   "left": 2042,
+   "top": 738,
+   "width": 430,
+   "height": 286
+  },
+  "cutout": "/generated/amenities/open-space.webp",
+  "centroid": {
+   "x": 2255,
+   "y": 881
+  },
+  "verificationStatus": "pdf-text-layer"
+ }
+]

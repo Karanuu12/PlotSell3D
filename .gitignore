@@ -1,0 +1,25 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Generated web derivatives (recreate with `npm run assets:build`)
+# src/generated/ manifests ARE tracked (the app imports them); public derivatives regenerate from source-assets/.
+public/generated/
+
+# Test + audit output
+test-results/
+playwright-report/
+.audit/
+perf/
+
+# Local env
+.env
+.env.*
+!.env.example
+
+# Misc build/test output
+coverage/
+*.log
+.DS_Store
