@@ -110,5 +110,4 @@ export const AMENITIES: Amenity[] = (amenitiesRaw as any[]).map((a: any) => ({
 }));
 export const AMENITY_BY_ID = new Map(AMENITIES.map(a => [a.id, a]));
 
-// Category glow colours are applied as runtime filter layers over the original cutouts (see MasterplanViewer).
-export const FACING_GLOW_COLORS: Record<string, string> = { East: '#14B8A6', North: '#3896C8', West: '#6E82A5', South: '#C67C3C', recommended: '#FF7600' };
+// Only three plot types exist in the UI now: Recommended (orange pulse layer), Available (normal), Booked (grey + red stripes).

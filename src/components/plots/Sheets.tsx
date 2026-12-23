@@ -86,7 +86,7 @@ export function FiltersSheet() {
     {exact && <OpenPlotButton plotNumber={exact.plotNumber} />}
     {suggestions.map(p => <PlotRow key={p.id} p={p} openPhotos />)}
     <p className={`${labelCls} mt-5`}>AVAILABILITY</p>
-    <div className="mt-2 flex flex-wrap gap-2">{(['available', 'reserved', 'sold', 'not_released', 'unknown'] as const).map(s => (
+    <div className="mt-2 flex flex-wrap gap-2">{(['available', 'reserved'] as const).map(s => (
       <Chip key={s} active={statuses.includes(s)} onClick={() => setStatuses(statuses.includes(s) ? statuses.filter(x => x !== s) : [...statuses, s])}>{STATUS_LABEL[s]}</Chip>))}
     </div>
     {has('cornerPlot') && <><p className={`${labelCls} mt-5`}>CORNER PLOT</p><div className="mt-2 flex gap-2">

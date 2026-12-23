@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { MANIFEST, PLOTS, PLOT_BY_ID, HIGHLIGHT, AMENITIES, AMENITY_BY_ID, FACING_GLOW_COLORS } from '@/config/project';
+import { MANIFEST, PLOTS, PLOT_BY_ID, HIGHLIGHT, AMENITIES, AMENITY_BY_ID } from '@/config/project';
 import { useStore } from '@/store/experience';
 
 const W: number = MANIFEST.hero.width, H: number = MANIFEST.hero.height;
@@ -323,34 +323,24 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity, onPlot
             alt="Masterplan of the plotted development" className="h-full w-full" fetchPriority="high" draggable={false}
             style={MANIFEST.hero.placeholder ? { backgroundImage: `url(${MANIFEST.hero.placeholder})`, backgroundSize: 'cover' } : undefined} />
         </div>
-        {/* Category glow LAYERS over the original cutouts (plot PNG pixels are never recoloured):
-            facing colours / soft grey for Sold+Booked / strong yellow feather glow for Recommended. */}
-        <div className="pointer-events-none absolute inset-0" style={{ opacity: recOnly ? 0.15 : activeId ? 0.55 : 1, transition: 'opacity 300ms ease' }}>
-          {PLOTS.map(p => {
-            if (p.id === activeId || p.recommended || p.status === 'sold' || p.status === 'reserved') return null;
-            const f = p.primaryFacing; if (!f || !FACING_GLOW_COLORS[f]) return null;
-            return cutoutImg(p, { filter: `drop-shadow(0 0 8px ${FACING_GLOW_COLORS[f]}73) brightness(1.12) saturate(1.08)`, opacity: f === 'East' || f === 'North' ? 0.95 : 0.8 }, p.id + '-facing');
-          })}
-        </div>
+        {/* Only three plot types: Recommended (glow layers below), Available (normal), Booked (grey + red stripes).
+            Layers sit over the original cutouts; plot PNG pixels are never recoloured. */}
         <div className="pointer-events-none absolute inset-0" style={{ opacity: recOnly ? 0.35 : activeId ? 0.6 : 1, transition: 'opacity 300ms ease' }}>
           {PLOTS.map(p => {
-            if (p.id === activeId || (p.status !== 'sold' && p.status !== 'reserved')) return null;
-            if (p.status === 'reserved') {
-              // Booked: fully greyscale plot + red diagonal stripes masked to the exact plot shape.
-              return (
-                <span key={p.id}>
-                  {cutoutImg(p, { filter: 'grayscale(1) brightness(.8) contrast(1.02)', opacity: 0.95 }, p.id + '-grey')}
-                  <span aria-hidden style={{
-                    position: 'absolute', left: p.crop.left, top: p.crop.top, width: p.crop.width, height: p.crop.height,
-                    background: 'repeating-linear-gradient(45deg, rgba(205,28,28,.92) 0 7px, rgba(205,28,28,0) 7px 16px)',
-                    WebkitMaskImage: `url(${p.enhancedAsset})`, maskImage: `url(${p.enhancedAsset})`,
-                    WebkitMaskSize: `${p.crop.width}px ${p.crop.height}px`, maskSize: `${p.crop.width}px ${p.crop.height}px`,
-                    WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat',
-                  }} />
-                </span>
-              );
-            }
-            return cutoutImg(p, { filter: 'grayscale(1) brightness(.78)', opacity: 0.82 }, p.id + '-grey');
+            if (p.id === activeId || p.status !== 'reserved') return null;
+            // Booked: fully greyscale plot + thin red diagonal stripes masked to the exact plot shape.
+            return (
+              <span key={p.id}>
+                {cutoutImg(p, { filter: 'grayscale(1) brightness(.8) contrast(1.02)', opacity: 0.95 }, p.id + '-grey')}
+                <span aria-hidden style={{
+                  position: 'absolute', left: p.crop.left, top: p.crop.top, width: p.crop.width, height: p.crop.height,
+                  background: 'repeating-linear-gradient(45deg, rgba(205,28,28,.88) 0 3.5px, rgba(205,28,28,0) 3.5px 10px)',
+                  WebkitMaskImage: `url(${p.enhancedAsset})`, maskImage: `url(${p.enhancedAsset})`,
+                  WebkitMaskSize: `${p.crop.width}px ${p.crop.height}px`, maskSize: `${p.crop.width}px ${p.crop.height}px`,
+                  WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat',
+                }} />
+              </span>
+            );
           })}
         </div>
         {/* Recommended base layer: the plot PNG itself brightened/saturated at all times,

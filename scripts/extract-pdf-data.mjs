@@ -33,17 +33,16 @@ const RECOMMENDED = [1, 5, 6, 10, 11, 15, 16, 20, 21, 25, 26, 30, 31, 35, 36, 40
 const SQM_TO_SQFT = 10.7639;
 const mulberry32 = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const rand = mulberry32(20261222);
-// Exactly 10 Sold + 8 Booked (reserved) in demo mode, chosen by seeded shuffle over non-recommended plots.
+// Demo statuses are only Recommended / Available / Booked: 18 plots Booked (reserved), chosen by seeded shuffle over non-recommended plots. No Sold in demo data.
 const demoNumbers = Array.from({ length: 103 }, (_, i) => i + 1).filter(n => !RECOMMENDED.includes(n));
 for (let i = demoNumbers.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [demoNumbers[i], demoNumbers[j]] = [demoNumbers[j], demoNumbers[i]]; }
-const DEMO_SOLD = new Set(demoNumbers.slice(0, 10));
-const DEMO_BOOKED = new Set(demoNumbers.slice(10, 18));
+const DEMO_BOOKED = new Set(demoNumbers.slice(0, 18));
 const plots = [];
 const missing = [];
 for (let n = 1; n <= 103; n++) {
   const sqm = areas.get(n);
   if (sqm == null) { missing.push(n); continue; }
-  let status = DEMO_SOLD.has(n) ? 'sold' : DEMO_BOOKED.has(n) ? 'reserved' : 'available';
+  let status = DEMO_BOOKED.has(n) ? 'reserved' : 'available';
   const recommended = RECOMMENDED.includes(n);
   if (recommended) status = 'available'; // demo rule: recommended never Sold
   plots.push({

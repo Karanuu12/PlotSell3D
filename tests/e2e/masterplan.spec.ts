@@ -43,7 +43,7 @@ test('desktop hover highlights, click opens plot page', async ({ page, browserNa
 test('recommended plots glow on initial load; Recommended chip strengthens it', async ({ page }) => {
   await expect(page.locator('img[src*="plot-005"]').first()).toBeAttached();
   // legend/sample note are hidden only on short landscape screens (decluttered layout)
-  if (page.viewportSize()!.height > 520) await expect(page.getByText('East / North facing')).toBeVisible();
+  if (page.viewportSize()!.height > 520) await expect(page.getByText('Booked').first()).toBeVisible();
   await page.screenshot({ path: `test-results/default-${page.viewportSize()!.width}.png` });
   const chip = page.getByRole('button', { name: 'Recommended', exact: true });
   await chip.click();
