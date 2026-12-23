@@ -37,24 +37,20 @@
    "areaSqMSource": 120.396,
    "dimensions": null,
    "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 39,
    "roadWidthMSource": 12,
-   "isCornerPlot": true,
+   "isCornerPlot": false,
    "recommended": true,
    "featured": true,
    "featuredPriority": 1,
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 3,
-    "South": 80,
-    "East": 63,
-    "West": 124
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-002",
@@ -63,24 +59,20 @@
    "areaSqMSource": 92.964,
    "dimensions": null,
    "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 39,
    "roadWidthMSource": 12,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 40,
-    "South": 72,
-    "East": 80,
-    "West": 129
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-003",
@@ -89,24 +81,20 @@
    "areaSqMSource": 92.964,
    "dimensions": null,
    "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 39,
    "roadWidthMSource": 12,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 69,
-    "South": 72,
-    "East": 93,
-    "West": 122
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-004",
@@ -114,25 +102,21 @@
    "areaSqFt": 1001,
    "areaSqMSource": 92.964,
    "dimensions": null,
-   "facing": "South",
+   "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 39,
    "roadWidthMSource": 12,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 71,
-    "South": 154,
-    "East": 90,
-    "West": 121
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-005",
@@ -140,7 +124,10 @@
    "areaSqFt": 1248,
    "areaSqMSource": 115.9,
    "dimensions": null,
-   "facing": "South",
+   "facing": "West",
+   "additionalFacings": [
+    "South"
+   ],
    "roadWidthFt": 39,
    "roadWidthMSource": 12,
    "isCornerPlot": true,
@@ -150,15 +137,10 @@
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 75,
-    "South": 175,
-    "East": 139,
-    "West": 147
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-006",
@@ -167,6 +149,9 @@
    "areaSqMSource": 115.9,
    "dimensions": null,
    "facing": "East",
+   "additionalFacings": [
+    "South"
+   ],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
    "isCornerPlot": true,
@@ -176,15 +161,10 @@
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 0,
-    "South": 61,
-    "East": 77,
-    "West": 66
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-007",
@@ -193,24 +173,20 @@
    "areaSqMSource": 92.964,
    "dimensions": null,
    "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 43,
-    "South": 57,
-    "East": 97,
-    "West": 88
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-008",
@@ -218,25 +194,21 @@
    "areaSqFt": 1001,
    "areaSqMSource": 92.964,
    "dimensions": null,
-   "facing": "West",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "reserved",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 61,
-    "South": 59,
-    "East": 87,
-    "West": 106
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-009",
@@ -244,25 +216,21 @@
    "areaSqFt": 1001,
    "areaSqMSource": 92.964,
    "dimensions": null,
-   "facing": "South",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "reserved",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 61,
-    "South": 178,
-    "East": 94,
-    "West": 106
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-010",
@@ -270,25 +238,21 @@
    "areaSqFt": 1254,
    "areaSqMSource": 116.52,
    "dimensions": null,
-   "facing": "South",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": true,
+   "isCornerPlot": false,
    "recommended": true,
    "featured": true,
    "featuredPriority": 4,
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 56,
-    "South": 170,
-    "East": 167,
-    "West": 156
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-011",
@@ -297,24 +261,20 @@
    "areaSqMSource": 109.785,
    "dimensions": null,
    "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": true,
+   "isCornerPlot": false,
    "recommended": true,
    "featured": true,
    "featuredPriority": 5,
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 3,
-    "South": 58,
-    "East": 57,
-    "West": 64
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-012",
@@ -323,24 +283,20 @@
    "areaSqMSource": 92.964,
    "dimensions": null,
    "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "reserved",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 44,
-    "South": 53,
-    "East": 72,
-    "West": 78
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-013",
@@ -348,25 +304,21 @@
    "areaSqFt": 1001,
    "areaSqMSource": 92.964,
    "dimensions": null,
-   "facing": "East",
+   "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 63,
-    "South": 59,
-    "East": 79,
-    "West": 70
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-014",
@@ -374,25 +326,21 @@
    "areaSqFt": 1001,
    "areaSqMSource": 92.964,
    "dimensions": null,
-   "facing": "South",
+   "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 59,
-    "South": 175,
-    "East": 75,
-    "West": 76
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-015",
@@ -401,6 +349,9 @@
    "areaSqMSource": 115.9,
    "dimensions": null,
    "facing": "West",
+   "additionalFacings": [
+    "South"
+   ],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
    "isCornerPlot": true,
@@ -410,15 +361,10 @@
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 58,
-    "South": 140,
-    "East": 127,
-    "West": 164
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-016",
@@ -427,6 +373,9 @@
    "areaSqMSource": 115.9,
    "dimensions": null,
    "facing": "East",
+   "additionalFacings": [
+    "South"
+   ],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
    "isCornerPlot": true,
@@ -436,15 +385,10 @@
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 0,
-    "South": 55,
-    "East": 80,
-    "West": 71
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-017",
@@ -453,24 +397,20 @@
    "areaSqMSource": 92.964,
    "dimensions": null,
    "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 49,
-    "South": 60,
-    "East": 90,
-    "West": 90
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-018",
@@ -478,25 +418,21 @@
    "areaSqFt": 1001,
    "areaSqMSource": 92.964,
    "dimensions": null,
-   "facing": "West",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 56,
-    "South": 54,
-    "East": 103,
-    "West": 106
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-019",
@@ -504,25 +440,21 @@
    "areaSqFt": 1001,
    "areaSqMSource": 92.964,
    "dimensions": null,
-   "facing": "South",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 54,
-    "South": 180,
-    "East": 89,
-    "West": 105
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-020",
@@ -530,25 +462,21 @@
    "areaSqFt": 1140,
    "areaSqMSource": 105.908,
    "dimensions": null,
-   "facing": "South",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": true,
+   "isCornerPlot": false,
    "recommended": true,
    "featured": true,
    "featuredPriority": 8,
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 54,
-    "South": 163,
-    "East": 159,
-    "West": 150
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-021",
@@ -556,25 +484,21 @@
    "areaSqFt": 1067,
    "areaSqMSource": 99.173,
    "dimensions": null,
-   "facing": null,
+   "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": true,
+   "isCornerPlot": false,
    "recommended": true,
    "featured": true,
    "featuredPriority": 9,
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 5,
-    "South": 58,
-    "East": 45,
-    "West": 56
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-022",
@@ -583,24 +507,20 @@
    "areaSqMSource": 92.964,
    "dimensions": null,
    "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 37,
-    "South": 57,
-    "East": 60,
-    "West": 68
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-023",
@@ -608,25 +528,21 @@
    "areaSqFt": 1001,
    "areaSqMSource": 92.964,
    "dimensions": null,
-   "facing": "East",
+   "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 55,
-    "South": 55,
-    "East": 78,
-    "West": 70
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-024",
@@ -634,25 +550,21 @@
    "areaSqFt": 1001,
    "areaSqMSource": 92.964,
    "dimensions": null,
-   "facing": "South",
+   "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 52,
-    "South": 175,
-    "East": 73,
-    "West": 66
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-025",
@@ -660,7 +572,10 @@
    "areaSqFt": 1248,
    "areaSqMSource": 115.9,
    "dimensions": null,
-   "facing": "South",
+   "facing": "West",
+   "additionalFacings": [
+    "South"
+   ],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
    "isCornerPlot": true,
@@ -670,15 +585,10 @@
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 56,
-    "South": 161,
-    "East": 117,
-    "West": 152
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-026",
@@ -686,7 +596,10 @@
    "areaSqFt": 1248,
    "areaSqMSource": 115.9,
    "dimensions": null,
-   "facing": "West",
+   "facing": "East",
+   "additionalFacings": [
+    "South"
+   ],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
    "isCornerPlot": true,
@@ -696,15 +609,10 @@
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 1,
-    "South": 51,
-    "East": 51,
-    "West": 72
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-027",
@@ -712,25 +620,21 @@
    "areaSqFt": 1001,
    "areaSqMSource": 92.964,
    "dimensions": null,
-   "facing": "West",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "reserved",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 22,
-    "South": 51,
-    "East": 83,
-    "West": 93
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-028",
@@ -738,25 +642,21 @@
    "areaSqFt": 1001,
    "areaSqMSource": 92.964,
    "dimensions": null,
-   "facing": "West",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 51,
-    "South": 57,
-    "East": 84,
-    "West": 106
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-029",
@@ -764,25 +664,21 @@
    "areaSqFt": 1001,
    "areaSqMSource": 92.964,
    "dimensions": null,
-   "facing": "South",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 46,
-    "South": 172,
-    "East": 106,
-    "West": 105
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-030",
@@ -790,25 +686,21 @@
    "areaSqFt": 1026,
    "areaSqMSource": 95.297,
    "dimensions": null,
-   "facing": "West",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": true,
+   "isCornerPlot": false,
    "recommended": true,
    "featured": true,
    "featuredPriority": 12,
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 52,
-    "South": 139,
-    "East": 137,
-    "West": 151
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-031",
@@ -816,25 +708,21 @@
    "areaSqFt": 1197,
    "areaSqMSource": 111.166,
    "dimensions": null,
-   "facing": null,
+   "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": true,
+   "isCornerPlot": false,
    "recommended": true,
    "featured": true,
    "featuredPriority": 13,
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 0,
-    "South": 57,
-    "East": 52,
-    "West": 56
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-032",
@@ -842,25 +730,21 @@
    "areaSqFt": 919,
    "areaSqMSource": 85.4,
    "dimensions": null,
-   "facing": "East",
+   "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 25,
-    "South": 56,
-    "East": 63,
-    "West": 59
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-033",
@@ -868,25 +752,21 @@
    "areaSqFt": 919,
    "areaSqMSource": 85.4,
    "dimensions": null,
-   "facing": "East",
+   "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "reserved",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 56,
-    "South": 58,
-    "East": 67,
-    "West": 52
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-034",
@@ -894,25 +774,21 @@
    "areaSqFt": 919,
    "areaSqMSource": 85.4,
    "dimensions": null,
-   "facing": "South",
+   "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 48,
-    "South": 167,
-    "East": 66,
-    "West": 72
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-035",
@@ -921,6 +797,9 @@
    "areaSqMSource": 115.9,
    "dimensions": null,
    "facing": "West",
+   "additionalFacings": [
+    "South"
+   ],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
    "isCornerPlot": true,
@@ -930,15 +809,10 @@
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 56,
-    "South": 139,
-    "East": 121,
-    "West": 150
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-036",
@@ -946,7 +820,10 @@
    "areaSqFt": 1248,
    "areaSqMSource": 115.9,
    "dimensions": null,
-   "facing": "West",
+   "facing": "East",
+   "additionalFacings": [
+    "South"
+   ],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
    "isCornerPlot": true,
@@ -956,15 +833,10 @@
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 0,
-    "South": 57,
-    "East": 56,
-    "West": 65
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-037",
@@ -972,25 +844,21 @@
    "areaSqFt": 919,
    "areaSqMSource": 85.4,
    "dimensions": null,
-   "facing": "West",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 34,
-    "South": 61,
-    "East": 78,
-    "West": 88
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-038",
@@ -998,25 +866,21 @@
    "areaSqFt": 919,
    "areaSqMSource": 85.4,
    "dimensions": null,
-   "facing": "West",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "reserved",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 56,
-    "South": 60,
-    "East": 79,
-    "West": 102
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-039",
@@ -1024,25 +888,21 @@
    "areaSqFt": 919,
    "areaSqMSource": 85.4,
    "dimensions": null,
-   "facing": "South",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 57,
-    "South": 169,
-    "East": 97,
-    "West": 99
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-040",
@@ -1051,24 +911,20 @@
    "areaSqMSource": 107.119,
    "dimensions": null,
    "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": true,
+   "isCornerPlot": false,
    "recommended": true,
    "featured": true,
    "featuredPriority": 16,
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 56,
-    "South": 158,
-    "East": 160,
-    "West": 130
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-041",
@@ -1076,25 +932,21 @@
    "areaSqFt": 1077,
    "areaSqMSource": 100.085,
    "dimensions": null,
-   "facing": "South",
+   "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "reserved",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 0,
-    "South": 65,
-    "East": 48,
-    "West": 60
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-042",
@@ -1102,25 +954,21 @@
    "areaSqFt": 919,
    "areaSqMSource": 85.4,
    "dimensions": null,
-   "facing": "East",
+   "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 36,
-    "South": 61,
-    "East": 69,
-    "West": 66
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-043",
@@ -1128,25 +976,21 @@
    "areaSqFt": 919,
    "areaSqMSource": 85.4,
    "dimensions": null,
-   "facing": "East",
+   "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "reserved",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 54,
-    "South": 60,
-    "East": 89,
-    "West": 63
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-044",
@@ -1154,25 +998,21 @@
    "areaSqFt": 919,
    "areaSqMSource": 85.4,
    "dimensions": null,
-   "facing": "South",
+   "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 54,
-    "South": 184,
-    "East": 96,
-    "West": 66
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-045",
@@ -1180,25 +1020,23 @@
    "areaSqFt": 1248,
    "areaSqMSource": 115.9,
    "dimensions": null,
-   "facing": "South",
+   "facing": "West",
+   "additionalFacings": [
+    "South"
+   ],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": true,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "reserved",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 60,
-    "South": 158,
-    "East": 136,
-    "West": 146
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-046",
@@ -1206,25 +1044,23 @@
    "areaSqFt": 1248,
    "areaSqMSource": 115.9,
    "dimensions": null,
-   "facing": "West",
+   "facing": "East",
+   "additionalFacings": [
+    "South"
+   ],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": true,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "reserved",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 0,
-    "South": 61,
-    "East": 54,
-    "West": 65
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-047",
@@ -1233,24 +1069,20 @@
    "areaSqMSource": 85.4,
    "dimensions": null,
    "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 17,
-    "South": 63,
-    "East": 88,
-    "West": 79
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-048",
@@ -1258,25 +1090,21 @@
    "areaSqFt": 919,
    "areaSqMSource": 85.4,
    "dimensions": null,
-   "facing": "West",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 51,
-    "South": 63,
-    "East": 95,
-    "West": 102
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-049",
@@ -1284,25 +1112,21 @@
    "areaSqFt": 919,
    "areaSqMSource": 85.4,
    "dimensions": null,
-   "facing": "South",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 66,
-    "South": 191,
-    "East": 90,
-    "West": 105
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-050",
@@ -1310,25 +1134,21 @@
    "areaSqFt": 1034,
    "areaSqMSource": 96.038,
    "dimensions": null,
-   "facing": "South",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "reserved",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 61,
-    "South": 163,
-    "East": 162,
-    "West": 160
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-051",
@@ -1336,25 +1156,21 @@
    "areaSqFt": 958,
    "areaSqMSource": 89.004,
    "dimensions": null,
-   "facing": "South",
+   "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 0,
-    "South": 67,
-    "East": 48,
-    "West": 40
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-052",
@@ -1363,24 +1179,20 @@
    "areaSqMSource": 85.4,
    "dimensions": null,
    "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 20,
-    "South": 64,
-    "East": 72,
-    "West": 76
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-053",
@@ -1389,24 +1201,20 @@
    "areaSqMSource": 85.4,
    "dimensions": null,
    "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "reserved",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 47,
-    "South": 68,
-    "East": 86,
-    "West": 88
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-054",
@@ -1414,25 +1222,21 @@
    "areaSqFt": 919,
    "areaSqMSource": 85.4,
    "dimensions": null,
-   "facing": "South",
+   "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 60,
-    "South": 175,
-    "East": 89,
-    "West": 99
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-055",
@@ -1440,25 +1244,23 @@
    "areaSqFt": 1248,
    "areaSqMSource": 115.9,
    "dimensions": null,
-   "facing": "South",
+   "facing": "West",
+   "additionalFacings": [
+    "South"
+   ],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": true,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 65,
-    "South": 163,
-    "East": 148,
-    "West": 154
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-056",
@@ -1466,25 +1268,23 @@
    "areaSqFt": 1248,
    "areaSqMSource": 115.9,
    "dimensions": null,
-   "facing": "South",
+   "facing": "East",
+   "additionalFacings": [
+    "South"
+   ],
    "roadWidthFt": 39,
    "roadWidthMSource": 12,
-   "isCornerPlot": null,
+   "isCornerPlot": true,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 0,
-    "South": 64,
-    "East": 56,
-    "West": 63
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-057",
@@ -1493,24 +1293,20 @@
    "areaSqMSource": 85.4,
    "dimensions": null,
    "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 39,
    "roadWidthMSource": 12,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 19,
-    "South": 70,
-    "East": 93,
-    "West": 74
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-058",
@@ -1519,24 +1315,20 @@
    "areaSqMSource": 85.4,
    "dimensions": null,
    "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 39,
    "roadWidthMSource": 12,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 32,
-    "South": 76,
-    "East": 132,
-    "West": 95
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-059",
@@ -1544,25 +1336,21 @@
    "areaSqFt": 919,
    "areaSqMSource": 85.4,
    "dimensions": null,
-   "facing": "South",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 39,
    "roadWidthMSource": 12,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 71,
-    "South": 156,
-    "East": 136,
-    "West": 99
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-060",
@@ -1571,24 +1359,20 @@
    "areaSqMSource": 84.956,
    "dimensions": null,
    "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 39,
    "roadWidthMSource": 12,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 67,
-    "South": 160,
-    "East": 181,
-    "West": 147
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-061",
@@ -1596,25 +1380,21 @@
    "areaSqFt": 1395,
    "areaSqMSource": 129.554,
    "dimensions": null,
-   "facing": "South",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": true,
+   "isCornerPlot": false,
    "recommended": true,
    "featured": true,
    "featuredPriority": 17,
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 0,
-    "South": 69,
-    "East": 57,
-    "West": 37
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-062",
@@ -1623,24 +1403,20 @@
    "areaSqMSource": 97.6,
    "dimensions": null,
    "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 50,
-    "South": 70,
-    "East": 81,
-    "West": 35
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-063",
@@ -1648,25 +1424,21 @@
    "areaSqFt": 1051,
    "areaSqMSource": 97.6,
    "dimensions": null,
-   "facing": "South",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "reserved",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 63,
-    "South": 139,
-    "East": 87,
-    "West": 33
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-064",
@@ -1675,6 +1447,9 @@
    "areaSqMSource": 115.9,
    "dimensions": null,
    "facing": "East",
+   "additionalFacings": [
+    "South"
+   ],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
    "isCornerPlot": true,
@@ -1684,15 +1459,10 @@
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 70,
-    "South": 129,
-    "East": 137,
-    "West": 69
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-065",
@@ -1701,6 +1471,9 @@
    "areaSqMSource": 115.9,
    "dimensions": null,
    "facing": "West",
+   "additionalFacings": [
+    "South"
+   ],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
    "isCornerPlot": true,
@@ -1710,15 +1483,10 @@
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 1,
-    "South": 61,
-    "East": 42,
-    "West": 73
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-066",
@@ -1727,24 +1495,20 @@
    "areaSqMSource": 97.6,
    "dimensions": null,
    "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "reserved",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 34,
-    "South": 54,
-    "East": 69,
-    "West": 90
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-067",
@@ -1752,25 +1516,21 @@
    "areaSqFt": 1051,
    "areaSqMSource": 97.6,
    "dimensions": null,
-   "facing": "South",
+   "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 55,
-    "South": 157,
-    "East": 67,
-    "West": 86
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-068",
@@ -1778,25 +1538,21 @@
    "areaSqFt": 1319,
    "areaSqMSource": 122.521,
    "dimensions": null,
-   "facing": "South",
+   "facing": "West",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": true,
+   "isCornerPlot": false,
    "recommended": true,
    "featured": true,
    "featuredPriority": 20,
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 59,
-    "South": 140,
-    "East": 123,
-    "West": 138
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-069",
@@ -1804,25 +1560,21 @@
    "areaSqFt": 1275,
    "areaSqMSource": 118.473,
    "dimensions": null,
-   "facing": "South",
+   "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": true,
+   "isCornerPlot": false,
    "recommended": true,
    "featured": true,
    "featuredPriority": 21,
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 0,
-    "South": 74,
-    "East": 65,
-    "West": 68
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-070",
@@ -1831,24 +1583,20 @@
    "areaSqMSource": 97.6,
    "dimensions": null,
    "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 29,
-    "South": 55,
-    "East": 112,
-    "West": 92
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-071",
@@ -1857,24 +1605,20 @@
    "areaSqMSource": 97.6,
    "dimensions": null,
    "facing": "East",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 28,
-    "South": 113,
-    "East": 134,
-    "West": 111
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-072",
@@ -1882,7 +1626,10 @@
    "areaSqFt": 1248,
    "areaSqMSource": 115.9,
    "dimensions": null,
-   "facing": "West",
+   "facing": "East",
+   "additionalFacings": [
+    "South"
+   ],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
    "isCornerPlot": true,
@@ -1892,15 +1639,10 @@
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 67,
-    "South": 159,
-    "East": 111,
-    "West": 163
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-073",
@@ -1909,6 +1651,9 @@
    "areaSqMSource": 125.449,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [
+    "East"
+   ],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
    "isCornerPlot": true,
@@ -1918,15 +1663,10 @@
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 190,
-    "South": 18,
-    "East": 82,
-    "West": 119
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-074",
@@ -1935,24 +1675,20 @@
    "areaSqMSource": 90.625,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 182,
-    "South": 19,
-    "East": 82,
-    "West": 144
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-075",
@@ -1961,24 +1697,20 @@
    "areaSqMSource": 90.625,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 178,
-    "South": 17,
-    "East": 73,
-    "West": 71
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-076",
@@ -1987,24 +1719,20 @@
    "areaSqMSource": 90.625,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 177,
-    "South": 6,
-    "East": 72,
-    "West": 84
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-077",
@@ -2013,24 +1741,20 @@
    "areaSqMSource": 90.625,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 176,
-    "South": 4,
-    "East": 75,
-    "West": 74
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-078",
@@ -2039,24 +1763,20 @@
    "areaSqMSource": 90.625,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 185,
-    "South": 10,
-    "East": 93,
-    "West": 88
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-079",
@@ -2065,24 +1785,20 @@
    "areaSqMSource": 90.625,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "reserved",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 178,
-    "South": 12,
-    "East": 77,
-    "West": 77
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-080",
@@ -2091,24 +1807,20 @@
    "areaSqMSource": 90.625,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 182,
-    "South": 36,
-    "East": 71,
-    "West": 76
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-081",
@@ -2117,24 +1829,22 @@
    "areaSqMSource": 125,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [
+    "West"
+   ],
    "roadWidthFt": 39,
    "roadWidthMSource": 12,
-   "isCornerPlot": null,
+   "isCornerPlot": true,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 185,
-    "South": 72,
-    "East": 73,
-    "West": 69
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-082",
@@ -2143,24 +1853,22 @@
    "areaSqMSource": 131.25,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [
+    "East"
+   ],
    "roadWidthFt": 39,
    "roadWidthMSource": 12,
-   "isCornerPlot": null,
+   "isCornerPlot": true,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 179,
-    "South": 91,
-    "East": 87,
-    "West": 85
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-083",
@@ -2169,24 +1877,20 @@
    "areaSqMSource": 97.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 163,
-    "South": 97,
-    "East": 62,
-    "West": 74
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-084",
@@ -2195,24 +1899,20 @@
    "areaSqMSource": 97.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "reserved",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 193,
-    "South": 93,
-    "East": 75,
-    "West": 76
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-085",
@@ -2221,24 +1921,20 @@
    "areaSqMSource": 97.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 237,
-    "South": 49,
-    "East": 88,
-    "West": 61
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-086",
@@ -2247,24 +1943,20 @@
    "areaSqMSource": 97.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "reserved",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 173,
-    "South": 3,
-    "East": 80,
-    "West": 71
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-087",
@@ -2273,24 +1965,20 @@
    "areaSqMSource": 97.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 181,
-    "South": 0,
-    "East": 79,
-    "West": 76
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-088",
@@ -2299,24 +1987,20 @@
    "areaSqMSource": 97.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 190,
-    "South": 0,
-    "East": 73,
-    "West": 76
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-089",
@@ -2325,24 +2009,20 @@
    "areaSqMSource": 97.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 199,
-    "South": 0,
-    "East": 75,
-    "West": 87
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-090",
@@ -2351,24 +2031,20 @@
    "areaSqMSource": 97.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "reserved",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 185,
-    "South": 0,
-    "East": 72,
-    "West": 79
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-091",
@@ -2377,24 +2053,20 @@
    "areaSqMSource": 187.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 184,
-    "South": 0,
-    "East": 74,
-    "West": 80
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-092",
@@ -2403,24 +2075,20 @@
    "areaSqMSource": 187.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 187,
-    "South": 0,
-    "East": 71,
-    "West": 72
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-093",
@@ -2429,24 +2097,20 @@
    "areaSqMSource": 97.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 194,
-    "South": 0,
-    "East": 122,
-    "West": 72
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-094",
@@ -2455,24 +2119,20 @@
    "areaSqMSource": 97.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": true,
+   "isCornerPlot": false,
    "recommended": true,
    "featured": true,
    "featuredPriority": 24,
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 176,
-    "South": 2,
-    "East": 176,
-    "West": 81
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-095",
@@ -2481,24 +2141,20 @@
    "areaSqMSource": 97.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": true,
+   "isCornerPlot": false,
    "recommended": true,
    "featured": true,
    "featuredPriority": 25,
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 173,
-    "South": 24,
-    "East": 76,
-    "West": 133
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-096",
@@ -2507,24 +2163,20 @@
    "areaSqMSource": 97.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 145,
-    "South": 26,
-    "East": 67,
-    "West": 134
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-097",
@@ -2533,24 +2185,20 @@
    "areaSqMSource": 97.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 130,
-    "South": 22,
-    "East": 77,
-    "West": 81
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-098",
@@ -2559,24 +2207,20 @@
    "areaSqMSource": 97.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 166,
-    "South": 23,
-    "East": 75,
-    "West": 69
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-099",
@@ -2585,24 +2229,20 @@
    "areaSqMSource": 97.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 168,
-    "South": 10,
-    "East": 69,
-    "West": 80
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-100",
@@ -2611,24 +2251,20 @@
    "areaSqMSource": 97.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 162,
-    "South": 4,
-    "East": 60,
-    "West": 74
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-101",
@@ -2637,24 +2273,20 @@
    "areaSqMSource": 97.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 156,
-    "South": 9,
-    "East": 60,
-    "West": 66
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-102",
@@ -2663,24 +2295,20 @@
    "areaSqMSource": 97.5,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [],
    "roadWidthFt": 30,
    "roadWidthMSource": 9,
-   "isCornerPlot": null,
+   "isCornerPlot": false,
    "recommended": false,
    "featured": false,
    "featuredPriority": null,
    "featuredReason": null,
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 164,
-    "South": 10,
-    "East": 94,
-    "West": 74
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   },
   {
    "id": "plot-103",
@@ -2689,6 +2317,9 @@
    "areaSqMSource": 131.25,
    "dimensions": null,
    "facing": "North",
+   "additionalFacings": [
+    "West"
+   ],
    "roadWidthFt": 39,
    "roadWidthMSource": 12,
    "isCornerPlot": true,
@@ -2698,15 +2329,10 @@
    "featuredReason": "Developer’s priority corner plot",
    "availability": "available",
    "availabilityDemo": true,
+   "ownerSurname": null,
    "nearbyAmenities": [],
    "images": [],
-   "verificationStatus": "pdf-text-layer",
-   "facingEvidence": {
-    "North": 136,
-    "South": 17,
-    "East": 82,
-    "West": 71
-   }
+   "verificationStatus": "pdf-text-layer; facing/corner client-provided"
   }
  ]
 }

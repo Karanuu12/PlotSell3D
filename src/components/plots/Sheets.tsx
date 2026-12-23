@@ -234,7 +234,7 @@ export function MenuSheet({ openGallery }: { openGallery: () => void }) {
   const items: [string, () => void][] = [
     ['Masterplan', close], ['Find my ideal plot', () => setSheet('finder')], ['All plots', () => setSheet('plots')],
     ['Site gallery', () => { close(); openGallery(); }], ['Shortlisted plots', () => setSheet('shortlist')],
-    ['Compare plots', () => setSheet('compare')], ['Project information', () => setSheet('info')], ['Contact / site visit', () => setSheet('enquiry')],
+    ['Compare plots', () => setSheet('compare')], ['Project information', () => setSheet('info')], ['Contact / site visit', () => setSheet('enquiry')], ['Admin / Executive panel', () => { window.location.href = '/admin'; }],
   ];
   return <Sheet title={PROJECT.builderName} onClose={close}>
     {items.map(([label, fn]) => <button key={label} onClick={fn} className="flex min-h-12 w-full items-center justify-between border-b border-hairline text-left text-[16px]">{label}<ChevronRight size={17} strokeWidth={1.5} className="text-muted" /></button>)}

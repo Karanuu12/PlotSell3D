@@ -1,5 +1,5 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ChevronUp, ChevronDown, Heart, Share2, MessageCircle, Phone } from 'lucide-react';
 import { AMENITIES, BUILDER, IS_DEMO_DATA, MANIFEST, PLOTS, STATUS_LABEL, areaLabel, type Plot } from '@/config/project';
@@ -10,6 +10,8 @@ import ZoomGallery from '@/components/gallery/ZoomGallery';
 import BuilderFooter from '@/components/ui/Footer';
 import { labelCls, WhatsAppLink } from '@/components/ui/ui';
 import { sampleDimensionsForPlot } from '@/lib/sampleAmenities';
+import { neighboursOf } from '@/lib/neighbours';
+import { loadOverridesFromServer } from '@/lib/applyOverrides';
 
 const nearAmenities = (plot: Plot) => AMENITIES.filter(a => a.centroid && Math.hypot(a.centroid.x - plot.centroid.x, a.centroid.y - plot.centroid.y) < 750);
 
@@ -23,6 +25,13 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default function PlotDetail({ plot }: { plot: Plot }) {
   const [expanded, setExpanded] = useState(false);
+  const [, setPlotVersion] = useState(0);
+  useEffect(() => {
+    loadOverridesFromServer();
+    const onUpd = () => setPlotVersion(v => v + 1);
+    window.addEventListener('plots-updated', onUpd);
+    return () => window.removeEventListener('plots-updated', onUpd);
+  }, []);
   const { plotImages, general } = useMemo(() => imagesForPlot(plot), [plot]);
   const images = plotImages.length ? plotImages : general;
   const shortlist = useStore(s => s.shortlist), toggleShortlist = useStore(s => s.toggleShortlist);
@@ -57,7 +66,13 @@ export default function PlotDetail({ plot }: { plot: Plot }) {
           <Row k="Facing">{[plot.primaryFacing, ...(plot.additionalFacings ?? [])].filter(Boolean).join(', ') || null}</Row>
           <Row k="Front road width">{plot.roadWidthFt ? `${plot.roadWidthFt} ft` : plot.roadWidthMSource ? `${plot.roadWidthMSource} m` : null}</Row>
           <Row k="Corner plot">{plot.cornerPlot ? 'Yes' : 'No'}</Row>
+          {plot.priceInr ? <Row k="Price">₹{plot.priceInr.toLocaleString('en-IN')}</Row> : null}
         </dl>
+      </Section>
+      <Section title="Neighbours">
+        <ul>{neighboursOf(plot.plotNumber).map(({ plot: np, ownerSurname }) => (
+          <li key={np.id}><Link href={`/plot/${np.plotNumber}`} className="flex min-h-11 items-center justify-between border-b border-hairline text-[15px]"><span>Plot {np.plotNumber}{np.recommended ? ' · Recommended' : ''}</span><span className="text-[13px] text-muted">{STATUS_LABEL[np.status]}{ownerSurname ? ` · ${ownerSurname}` : ''}</span></Link></li>
+        ))}</ul>
       </Section>
       {plot.status !== 'available' && <Section title={`This plot is ${STATUS_LABEL[plot.status].toLowerCase()}`}>
         <p className="mb-1 text-[14px]">Similar available plots nearby:</p>

@@ -387,7 +387,7 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity, onPlot
           <div className="pointer-events-none absolute z-10" style={{ left: activeAmenity.centroid.x, top: activeAmenity.centroid.y, transform: `translate(-50%,-160%) rotate(${-tf.current.rot}deg) scale(${clamp(counter, 0.4, 3)})`, transformOrigin: 'bottom center' }}>
             <div className="whitespace-nowrap rounded border border-hairline bg-ivory px-3 py-2 text-center shadow-sm">
               <div className="font-display text-[20px] leading-none">{activeAmenity.name}</div>
-              <div className="mt-1 text-[12px] tracking-wide text-muted">{activeAmenity.areaSqFt ? `${activeAmenity.areaSqFt.toLocaleString('en-IN')} sq ft` : 'Area as per layout plan'}</div>
+              <div className="mt-1 text-[12px] tracking-wide text-muted">{activeAmenity.areaSqFt ? `${activeAmenity.areaSqFt.toLocaleString('en-IN')} sq ft` : 'Area as per layout plan'}{activeAmenity.use ? ` · ${activeAmenity.use} use` : ''}</div>
             </div>
           </div>
         )}

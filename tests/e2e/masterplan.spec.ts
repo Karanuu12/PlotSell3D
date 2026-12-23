@@ -85,6 +85,21 @@ test('mobile first tap selects (zoom+panel), second tap opens photos', async ({ 
   await page.screenshot({ path: `test-results/mobile-selected-${page.viewportSize()!.width}.png` });
 });
 
+test('admin login + bulk edit saves and resets', async ({ page }) => {
+  await page.goto('/admin');
+  await page.fill('#adm-user', 'admin');
+  await page.fill('#adm-pass', 'admin123');
+  await page.getByRole('button', { name: /Login/ }).click();
+  await expect(page.getByText('Plot control')).toBeVisible();
+  await page.getByLabel('Select plot 24').check();
+  await page.fill('#e-surname', 'Testkar');
+  await page.getByRole('button', { name: /Save/ }).click();
+  await expect(page.getByText(/Saved 1 plot/)).toBeVisible();
+  page.once('dialog', d => d.accept());
+  await page.getByRole('button', { name: /Reset all data/ }).click();
+  await expect(page.getByText('Demo data restored')).toBeVisible();
+});
+
 test('search exact number opens plot page; text shows suggestions', async ({ page }) => {
   await page.getByRole('button', { name: /Search \/ Filter|Search and filter/i }).first().click();
   await page.fill('#f-num', 'east');

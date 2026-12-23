@@ -7,9 +7,11 @@ import MasterplanViewer from '@/components/masterplan/MasterplanViewer';
 import { BUILDER, IS_DEMO_DATA, PLOTS, PLOT_BY_STR_ID, PROJECT, STATUS_LABEL, areaLabel } from '@/config/project';
 import { useStore, hydrateLists } from '@/store/experience';
 import { whatsappLink, imagesForPlot } from '@/lib/share';
-import { sharePlot } from '@/components/plots/Sheets';
+import { sharePlot, pickPlot } from '@/components/plots/Sheets';
 import { IconButton, labelCls, WhatsAppBadge, WhatsAppLink } from '@/components/ui/ui';
 import { sampleAmenitiesForPlot, sampleDimensionsForPlot } from '@/lib/sampleAmenities';
+import { neighboursOf } from '@/lib/neighbours';
+import { loadOverridesFromServer } from '@/lib/applyOverrides';
 
 const PlotGallery = dynamic(() => import('@/components/gallery/PlotGallery'), { ssr: false });
 const MenuSheet = dynamic(() => import('@/components/plots/Sheets').then(m => m.MenuSheet), { ssr: false });
@@ -47,10 +49,15 @@ export default function Home() {
 
   const router = useRouter();
   const recOnly = useStore(s => s.recOnly);
+  const [, setPlotVersion] = useState(0);
   useEffect(() => {
     hydrateLists();
+    loadOverridesFromServer();
+    const onUpd = () => setPlotVersion(v => v + 1);
+    window.addEventListener('plots-updated', onUpd);
     const st = useStore.getState();
     if (!st.recommendedIds.length) st.setRecommended(PLOTS.filter(p => p.recommended && p.status !== 'sold').map(p => ({ id: p.id, tier: 1, reasons: ['Developer’s priority corner plot'] })));
+    return () => window.removeEventListener('plots-updated', onUpd);
   }, []);
   useEffect(() => { if (plot) setPeek('half'); }, [selectedId]);
   useEffect(() => {
@@ -92,6 +99,7 @@ export default function Home() {
         ['FACING', plot.primaryFacing ?? 'To be confirmed'],
         ['ROAD WIDTH', plot.roadWidthFt ? `${plot.roadWidthFt} ft` : 'To be confirmed'],
         ['CORNER PLOT', plot.cornerPlot ? 'Yes' : 'No'],
+        ...(plot.priceInr ? [['PRICE', `₹${plot.priceInr.toLocaleString('en-IN')}`] as const] : []),
       ] as const).map(([k, v]) => (
         <div key={k} className="flex items-baseline justify-between gap-4 border-b border-hairline/60 py-2.5">
           <dt className={labelCls}>{k}</dt>
@@ -99,6 +107,18 @@ export default function Home() {
         </div>
       ))}
     </dl>
+    <div className="mt-4">
+      <p className={labelCls}>NEIGHBOURS</p>
+      <div className="mt-1.5 grid gap-1.5">
+        {neighboursOf(plot.plotNumber).map(({ plot: np, ownerSurname }) => (
+          <button key={np.id} onClick={() => pickPlot(np.id)} style={{ animation: `fade-slide .4s ease ${np.plotNumber % 4 * 70}ms both` }}
+            className="flex min-h-11 items-center justify-between rounded border border-hairline px-3 text-left text-[14px]">
+            <span>Plot {np.plotNumber}{np.recommended ? ' · Recommended' : ''}</span>
+            <span className="text-[13px] text-muted">{STATUS_LABEL[np.status]}{ownerSurname ? ` · ${ownerSurname}` : ''}</span>
+          </button>
+        ))}
+      </div>
+    </div>
     <div className="mt-4">
       <WhatsAppLink href={wa ?? BUILDER.phoneHref}>Enquire on WhatsApp</WhatsAppLink>
     </div>

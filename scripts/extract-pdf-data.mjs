@@ -30,6 +30,23 @@ for (const m of text.matchAll(/(?<!\d)(\d{1,3})\s+([\d.]+)\s+0\.000\s+([\d.]+)\s
 }
 const amen = (name) => { const calc = text.slice(text.indexOf('CALCULATION')); const m = calc.match(new RegExp(name + `\\s+([\\d.]+)`)); return m ? +m[1] : null; };
 const RECOMMENDED = [1, 5, 6, 10, 11, 15, 16, 20, 21, 25, 26, 30, 31, 35, 36, 40, 61, 64, 65, 68, 69, 72, 73, 94, 95, 103];
+// Client-provided facing by gate side (supersedes derived frontage). Dual frontage = corner plots.
+const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+const FACING_RANGES = {
+  West: [...range(1, 4), ...range(11, 14), ...range(21, 24), ...range(31, 34), ...range(41, 44), ...range(51, 54), ...range(66, 68)],
+  East: [...range(7, 10), ...range(17, 20), ...range(27, 30), ...range(37, 40), ...range(47, 50), ...range(57, 63), ...range(69, 71)],
+  North: [...range(74, 80), ...range(83, 102)],
+};
+const DUAL = {
+  'West+South': [5, 15, 25, 35, 45, 55, 65],
+  'East+South': [6, 16, 26, 36, 46, 56, 64, 72],
+  'North+West': [81, 103],
+  'North+East': [73, 82],
+};
+const FACING_MAP = new Map();
+for (const [dir, nums] of Object.entries(FACING_RANGES)) for (const n of nums) FACING_MAP.set(n, { primary: dir, additional: [] });
+for (const [key, nums] of Object.entries(DUAL)) { const [p, a] = key.split('+'); for (const n of nums) FACING_MAP.set(n, { primary: p, additional: [a] }); }
+const CORNER_DUAL = new Set(Object.values(DUAL).flat());
 const SQM_TO_SQFT = 10.7639;
 const mulberry32 = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const rand = mulberry32(20261222);
@@ -48,13 +65,14 @@ for (let n = 1; n <= 103; n++) {
   plots.push({
     id: `plot-${String(n).padStart(3, '0')}`, plotNumber: n,
     areaSqFt: Math.round(sqm * SQM_TO_SQFT), areaSqMSource: sqm,
-    dimensions: null, facing: null,
+    dimensions: null, facing: FACING_MAP.get(n)?.primary ?? null, additionalFacings: FACING_MAP.get(n)?.additional ?? [],
     roadWidthFt: roads.get(n) ? Math.round(roads.get(n) * 3.28084) : null, roadWidthMSource: roads.get(n) ?? null,
-    isCornerPlot: recommended ? true : null,
+    isCornerPlot: CORNER_DUAL.has(n),
     recommended, featured: recommended, featuredPriority: recommended ? RECOMMENDED.indexOf(n) + 1 : null,
     featuredReason: recommended ? 'Developer’s priority corner plot' : null,
     availability: status, availabilityDemo: true,
-    nearbyAmenities: [], images: [], verificationStatus: 'pdf-text-layer',
+    ownerSurname: null,
+    nearbyAmenities: [], images: [], verificationStatus: 'pdf-text-layer; facing/corner client-provided',
   });
 }
 console.log(`plots extracted: ${plots.length}/103 missing: ${missing.join(', ') || 'none'}`);

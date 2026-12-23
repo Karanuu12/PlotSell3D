@@ -21,6 +21,7 @@ generated-assets-report.json
 !.env.example
 
 # Misc build/test output
+data-overrides.json
 coverage/
 *.log
 .DS_Store
