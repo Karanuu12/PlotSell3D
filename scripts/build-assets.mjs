@@ -95,6 +95,4 @@ const manifest = {
   excludedGallery: listGallery().filter(f => /^1\.LAYOUT/i.test(f)).map(f => ({ file: f, reason: 'Garden layout plan (3844x1804) with different geometry — incompatible with masterplan masks; not used as a plot gallery image.' })),
 };
 fs.writeFileSync(path.join(OUT_GEN, 'manifest.json'), JSON.stringify(manifest, null, 1));
-fs.writeFileSync(path.join(OUT_PUBLIC, 'manifest.json'), JSON.stringify(manifest, null, 1));
-fs.writeFileSync(path.join(root, 'generated-assets-report.json'), JSON.stringify(report, null, 1));
 console.log(`manifest: ${plots.length} plots, ${gallery.length} gallery images, hero=${heroHash}`);

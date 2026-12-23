@@ -2,13 +2,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
-import { Menu, Search, Heart, Share2, MessageCircle, Images, X, ChevronDown, Phone, MapPin } from 'lucide-react';
+import { Menu, Search, Heart, Share2, Images, X, Phone, MapPin } from 'lucide-react';
 import MasterplanViewer from '@/components/masterplan/MasterplanViewer';
 import { BUILDER, IS_DEMO_DATA, PLOTS, PLOT_BY_STR_ID, PROJECT, STATUS_LABEL, areaLabel } from '@/config/project';
 import { useStore, hydrateLists } from '@/store/experience';
 import { whatsappLink, imagesForPlot } from '@/lib/share';
 import { sharePlot } from '@/components/plots/Sheets';
-import { PrimaryButton, IconButton, labelCls, WhatsAppBadge, WhatsAppLink } from '@/components/ui/ui';
+import { IconButton, labelCls, WhatsAppBadge, WhatsAppLink } from '@/components/ui/ui';
 import { sampleAmenitiesForPlot, sampleDimensionsForPlot } from '@/lib/sampleAmenities';
 
 const PlotGallery = dynamic(() => import('@/components/gallery/PlotGallery'), { ssr: false });
@@ -41,7 +41,7 @@ export default function Home() {
     window.addEventListener('plotsell-interact', onInteract);
     return () => { mq.removeEventListener('change', apply); window.removeEventListener('plotsell-interact', onInteract); };
   }, []);
-  const [more, setMore] = useState(false);
+
   const plot = selectedId ? PLOT_BY_STR_ID.get(selectedId) : null;
   const rec = useMemo(() => plot ? recommendedIds.find(r => r.id === plot.id) : null, [plot, recommendedIds]);
 

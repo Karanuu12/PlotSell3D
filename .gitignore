@@ -12,6 +12,8 @@ test-results/
 playwright-report/
 .audit/
 perf/
+generated-assets/
+generated-assets-report.json
 
 # Local env
 .env

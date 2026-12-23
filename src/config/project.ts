@@ -110,8 +110,5 @@ export const AMENITIES: Amenity[] = (amenitiesRaw as any[]).map((a: any) => ({
 }));
 export const AMENITY_BY_ID = new Map(AMENITIES.map(a => [a.id, a]));
 
-// Baked category overlays (scripts/build-glow-assets.mjs): hard-edged outlines + greyscale, no CSS blur.
-import glowManifestRaw from '@/generated/glow-manifest.json';
-export interface GlowEntry { url: string; left: number; top: number; width: number; height: number }
-export const GLOW: Record<string, Partial<Record<'recommended' | 'grey' | 'East' | 'North' | 'West' | 'South', GlowEntry>>> = glowManifestRaw as any;
-export const FACING_GLOW_COLORS: Record<string, string> = { East: '#14B8A6', North: '#3896C8', West: '#6E82A5', South: '#C67C3C', recommended: '#E8B84B' };
+// Category glow colours are applied as runtime filter layers over the original cutouts (see MasterplanViewer).
+export const FACING_GLOW_COLORS: Record<string, string> = { East: '#14B8A6', North: '#3896C8', West: '#6E82A5', South: '#C67C3C', recommended: '#FF7600' };
