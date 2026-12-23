@@ -90,7 +90,14 @@ export const PLOTS: Plot[] = (manifestRaw as any).plots.map((g: any) => {
 export const PLOT_BY_ID = new Map(PLOTS.map(p => [p.plotNumber, p]));
 export const PLOT_BY_STR_ID = new Map(PLOTS.map(p => [p.id, p]));
 export const MANIFEST = manifestRaw as any;
-export const areaLabel = (p: Plot) => p.areaSqFt ? `${p.areaSqFt.toLocaleString('en-IN')} sq ft` : 'Area to be confirmed';
+export const sqmFromSqFt = (sqft: number) => sqft / 10.7639;
+export const formatAreaDual = (sqft: number | null | undefined): string => {
+  if (!sqft) return 'Area to be confirmed';
+  const m = sqmFromSqFt(sqft);
+  const mStr = (m >= 100 ? m.toFixed(0) : m.toFixed(1)).replace(/\.0$/, '');
+  return `${sqft.toLocaleString('en-IN')} sq ft · ${mStr} sq m`;
+};
+export const areaLabel = (p: Plot) => formatAreaDual(p.areaSqFt);
 export const hasPublicPricing = FEATURES.publicPricing && PLOTS.some(p => p.priceInr != null);
 export const RECOMMENDED_PLOT_NUMBERS: number[] = (plotsRaw as any).recommendedPlotNumbers ?? PLOTS.filter(p => p.recommended).map(p => p.plotNumber);
 

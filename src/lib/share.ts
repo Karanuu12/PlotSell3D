@@ -1,4 +1,4 @@
-import { PROJECT, areaLabel, type Plot } from '@/config/project';
+import { PROJECT, areaLabel, formatAreaDual, type Plot } from '@/config/project';
 import { MANIFEST } from '@/config/project';
 
 export const plotUrl = (plotId: string) => {
@@ -9,7 +9,7 @@ export function whatsappLink(plot: Plot): string | null {
   const num = PROJECT.whatsappNumber.replace(/[^\d]/g, '');
   if (!num) return null;
   const bits = [`Hello, I am interested in Plot ${plot.plotNumber} at ${PROJECT.projectName}.`];
-  if (plot.areaSqFt) bits.push(`Area: ${plot.areaSqFt.toLocaleString('en-IN')} sq ft.`);
+  if (plot.areaSqFt) bits.push(`Area: ${formatAreaDual(plot.areaSqFt)}.`);
   if (plot.primaryFacing) bits.push(`Facing: ${plot.primaryFacing}.`);
   bits.push('Please share additional details and arrange a site visit.', plotUrl(plot.id));
   return `https://wa.me/${num}?text=${encodeURIComponent(bits.join(' '))}`;

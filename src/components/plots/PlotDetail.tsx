@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ChevronUp, ChevronDown, Heart, Share2, MessageCircle, Phone } from 'lucide-react';
-import { AMENITIES, BUILDER, IS_DEMO_DATA, MANIFEST, PLOTS, STATUS_LABEL, areaLabel, type Plot } from '@/config/project';
+import { AMENITIES, BUILDER, IS_DEMO_DATA, MANIFEST, PLOTS, STATUS_LABEL, areaLabel, formatAreaDual, type Plot } from '@/config/project';
 import { imagesForPlot, whatsappLink } from '@/lib/share';
 import { useStore } from '@/store/experience';
 import { sharePlot } from '@/components/plots/Sheets';
@@ -49,8 +49,9 @@ export default function PlotDetail({ plot }: { plot: Plot }) {
       </div>
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <h1 className="font-display text-[40px] font-light leading-none chip-num">{plot.plotNumber}</h1>
-        <span className="text-[16px] chip-num">{areaLabel(plot)}</span>
-        <span className={`rounded px-2 py-0.5 text-[12px] font-semibold ${plot.status === 'available' ? 'bg-avail/15 text-avail' : plot.status === 'reserved' ? 'bg-reserved/15 text-reserved' : 'bg-sold/15 text-sold'}`}>{STATUS_LABEL[plot.status]}</span>
+        <span className="text-[20px] font-medium chip-num">{areaLabel(plot)}</span>
+        <span className={`rounded px-2.5 py-1 text-[15px] font-semibold ${plot.status === 'available' ? 'bg-avail/15 text-avail' : plot.status === 'reserved' ? 'bg-reserved/15 text-reserved' : 'bg-sold/15 text-sold'}`}>{plot.status === 'available' ? '✅ ' : plot.status === 'reserved' ? '❌ ' : ''}{STATUS_LABEL[plot.status]}</span>
+        {plot.status === 'reserved' && <span className="w-full text-[14px] text-muted">Oops, already booked 😓</span>}
         {isRec && plot.status !== 'sold' && <span className="rounded border border-champagne px-2 py-0.5 text-[12px] font-semibold text-champagne">Recommended corner plot</span>}
       </div>
       {IS_DEMO_DATA && <p className="mt-1 text-[12px] text-muted">Sample availability — to be confirmed with the developer.</p>}
@@ -61,7 +62,7 @@ export default function PlotDetail({ plot }: { plot: Plot }) {
     <div className="lg:pb-4">
       <Section title="Overview">
         <dl>
-          <Row k="Area">{plot.areaSqFt ? `${plot.areaSqFt.toLocaleString('en-IN')} sq ft` : 'To be confirmed'}</Row>
+          <Row k="Area">{formatAreaDual(plot.areaSqFt)}</Row>
           <Row k="Dimensions">{plot.dimensions ?? sampleDimensionsForPlot(plot.plotNumber, plot.areaSqFt)}</Row>
           <Row k="Facing">{[plot.primaryFacing, ...(plot.additionalFacings ?? [])].filter(Boolean).join(', ') || null}</Row>
           <Row k="Front road width">{plot.roadWidthFt ? `${plot.roadWidthFt} ft` : plot.roadWidthMSource ? `${plot.roadWidthMSource} m` : null}</Row>
@@ -91,7 +92,7 @@ export default function PlotDetail({ plot }: { plot: Plot }) {
         <p className="mt-2 text-[13px] text-muted">{BUILDER.project.location}. Layout sanction ref: {BUILDER.project.sanctionRef}.</p>
       </Section>
       {amenities.length > 0 && <Section title="Amenities nearby">
-        <ul className="grid gap-1">{amenities.map(a => <li key={a.id}><Link href={`/amenity/${a.id}`} className="flex min-h-11 items-center justify-between text-[15px] underline-offset-4 hover:underline"><span>{a.name}</span><span className="text-[13px] text-muted">{a.areaSqFt ? `${a.areaSqFt.toLocaleString('en-IN')} sq ft` : ''}</span></Link></li>)}</ul>
+        <ul className="grid gap-1">{amenities.map(a => <li key={a.id}><Link href={`/amenity/${a.id}`} className="flex min-h-11 items-center justify-between text-[15px] underline-offset-4 hover:underline"><span>{a.name}{a.use ? ' · Commercial' : ''}</span><span className="text-[13px] text-muted">{a.areaSqFt ? formatAreaDual(a.areaSqFt) : ''}</span></Link></li>)}</ul>
       </Section>}
       <Section title="Documents">
         <p className="text-[14px] leading-relaxed">{BUILDER.project.sanctionRef}. {BUILDER.project.proposalType} at Gat No. 680/1, Akkalkot Gramin, Tal. Akkalkot, Dist. Solapur. Other approval documents and registration details are to be confirmed by the developer.</p>
@@ -111,7 +112,7 @@ export default function PlotDetail({ plot }: { plot: Plot }) {
         <Link href={`/?plot=${plot.id}`} className="absolute left-4 top-[calc(env(safe-area-inset-top)+12px)] z-20 flex h-11 w-11 items-center justify-center rounded border border-hairline bg-ivory/95" aria-label="Back to masterplan"><ArrowLeft size={19} strokeWidth={1.5} /></Link>
         <ZoomGallery images={images} labelPrefix={(g, i) => plotImages.length ? 'Plot surroundings' : 'Nearby'} />
       </div>
-      <div className={`flex min-h-0 shrink-0 flex-col bg-ivory transition-[height] duration-300 lg:h-full lg:w-[35%] lg:max-w-[440px] lg:flex-1 lg:border-l lg:border-hairline ${expanded ? 'h-[54dvh]' : 'h-[176px]'}`}>
+      <div className={`flex min-h-0 shrink-0 flex-col bg-ivory transition-[height] duration-300 lg:h-full lg:w-[35%] lg:max-w-[440px] lg:flex-1 lg:border-l lg:border-hairline ${expanded ? 'h-[54dvh]' : 'h-[176px]'} ${plot.status === 'reserved' ? 'saturate-[.6]' : ''}`}>
         <div className="min-h-0 flex-1 overflow-y-auto pt-2">
           {panelHead}
           <div className="lg:hidden">{expanded && panelBody}</div>

@@ -3,7 +3,7 @@ import { use, useMemo } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Phone, MessageCircle } from 'lucide-react';
-import { AMENITY_BY_ID, BUILDER, MANIFEST, PLOTS, areaLabel } from '@/config/project';
+import { AMENITY_BY_ID, BUILDER, MANIFEST, PLOTS, areaLabel, formatAreaDual } from '@/config/project';
 import ZoomGallery from '@/components/gallery/ZoomGallery';
 import BuilderFooter from '@/components/ui/Footer';
 import { WhatsAppLink } from '@/components/ui/ui';
@@ -28,7 +28,7 @@ export default function AmenityPage({ params }: { params: Promise<{ amenityId: s
             <p className="text-[11px] font-semibold tracking-[0.14em] text-muted">AMENITY</p>
             <h1 className="mt-1 font-display text-[34px] font-light leading-tight">{a!.name}</h1>
             {a!.use && <p className="mt-1 inline-block rounded border border-champagne px-2 py-0.5 text-[12px] font-semibold text-champagne">{a!.use} use</p>}
-            {a!.areaSqFt && <p className="mt-1 text-[16px] chip-num">{a!.areaSqFt.toLocaleString('en-IN')} sq ft</p>}
+            {a!.areaSqFt && <p className="mt-1 text-[17px] chip-num">{formatAreaDual(a!.areaSqFt)}</p>}
             <p className="mt-3 text-[15px] leading-relaxed">{a!.description}</p>
             {nearby.length > 0 && <>
               <h2 className="mt-5 font-display text-[20px]">Nearby plots</h2>

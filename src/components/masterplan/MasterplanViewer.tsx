@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { MANIFEST, PLOTS, PLOT_BY_ID, HIGHLIGHT, AMENITIES, AMENITY_BY_ID } from '@/config/project';
+import { MANIFEST, PLOTS, PLOT_BY_ID, HIGHLIGHT, AMENITIES, AMENITY_BY_ID, formatAreaDual } from '@/config/project';
 import { useStore } from '@/store/experience';
 
 const W: number = MANIFEST.hero.width, H: number = MANIFEST.hero.height;
@@ -363,6 +363,12 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity, onPlot
             }, p.id + '-rec');
           })}
         </div>
+        {/* Persistent "Commercial Use" labels on commercial amenity areas (visible without clicking) */}
+        {AMENITIES.filter(a => a.use === 'Commercial' && a.centroid).map(a => (
+          <div key={a.id} className="pointer-events-none absolute z-[6]" style={{ left: a.centroid!.x, top: a.centroid!.y, transform: `translate(-50%,-50%) rotate(${-tf.current.rot}deg) scale(${clamp(counter, 0.35, 2.6)})` }}>
+            <span className="whitespace-nowrap rounded border border-[#FF7600] bg-ivory/90 px-2 py-1 text-[15px] font-semibold tracking-wide text-[#B35A00]">Commercial Use</span>
+          </div>
+        ))}
         {/* finder/filter emphasis (soft feather glow, skips plots already in the yellow layer) */}
         <div className="pointer-events-none absolute inset-0" style={{ opacity: activeId ? 0.5 : 1, transition: 'opacity 300ms ease' }}>
           {[...glowIds.entries()].map(([id, tier]) => {
@@ -387,7 +393,7 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity, onPlot
           <div className="pointer-events-none absolute z-10" style={{ left: activeAmenity.centroid.x, top: activeAmenity.centroid.y, transform: `translate(-50%,-160%) rotate(${-tf.current.rot}deg) scale(${clamp(counter, 0.4, 3)})`, transformOrigin: 'bottom center' }}>
             <div className="whitespace-nowrap rounded border border-hairline bg-ivory px-3 py-2 text-center shadow-sm">
               <div className="font-display text-[20px] leading-none">{activeAmenity.name}</div>
-              <div className="mt-1 text-[12px] tracking-wide text-muted">{activeAmenity.areaSqFt ? `${activeAmenity.areaSqFt.toLocaleString('en-IN')} sq ft` : 'Area as per layout plan'}{activeAmenity.use ? ` · ${activeAmenity.use} use` : ''}</div>
+              <div className="mt-1 text-[12px] tracking-wide text-muted">{formatAreaDual(activeAmenity.areaSqFt)}{activeAmenity.use ? ` · ${activeAmenity.use} use` : ''}</div>
             </div>
           </div>
         )}
@@ -396,7 +402,7 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity, onPlot
           <div className="pointer-events-none absolute z-10" style={{ left: activePlot.centroid.x, top: activePlot.centroid.y, transform: `translate(-50%,-160%) rotate(${-tf.current.rot}deg) scale(${clamp(counter, 0.4, 3)})`, transformOrigin: 'bottom center' }}>
             <div className="whitespace-nowrap rounded border border-hairline bg-ivory px-3 py-2 text-center shadow-sm">
               <div className="font-display text-[22px] leading-none chip-num">Plot {activePlot.plotNumber}</div>
-              <div className="mt-1 text-[12px] tracking-wide text-muted">{activePlot.areaSqFt ? `${activePlot.areaSqFt.toLocaleString('en-IN')} sq ft` : 'Area to be confirmed'} · {STATUS_LABEL_FALLBACK(activePlot)}</div>
+              <div className="mt-1 text-[12px] tracking-wide text-muted">{formatAreaDual(activePlot.areaSqFt)} · {STATUS_LABEL_FALLBACK(activePlot)}</div>
             </div>
           </div>
         )}

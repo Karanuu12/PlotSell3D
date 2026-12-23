@@ -75,8 +75,12 @@ export default function Home() {
       <div>
         <p className={labelCls}>PLOT</p>
         <h2 className="font-display text-[34px] font-light leading-none chip-num">{plot.plotNumber}</h2>
-        <p className="mt-1.5 text-[15px] chip-num">{areaLabel(plot)}</p>
-        <p className="mt-0.5 text-[14px] text-muted">{STATUS_LABEL[plot.status]}{plot.primaryFacing ? ` · ${plot.primaryFacing} facing` : ''}</p>
+        <p className="mt-1.5 text-[20px] font-medium chip-num">{areaLabel(plot)}</p>
+        <p className={`mt-1 text-[20px] font-semibold leading-tight ${plot.status === 'available' ? 'text-avail' : plot.status === 'reserved' ? 'text-[#8A5A5A]' : 'text-muted'}`}>
+          {plot.status === 'available' ? '✅ Available' : plot.status === 'reserved' ? '❌ Booked' : STATUS_LABEL[plot.status]}
+          {plot.primaryFacing ? <span className="text-[15px] font-normal text-muted"> · {plot.primaryFacing} facing</span> : null}
+        </p>
+        {plot.status === 'reserved' && <p className="mt-0.5 text-[14px] text-muted">Oops, already booked 😓</p>}
       </div>
       <IconButton label="Close plot details" onClick={closePlot}><X size={18} strokeWidth={1.5} /></IconButton>
     </div>
@@ -213,9 +217,9 @@ export default function Home() {
       {plot && sheet == null && <>
         <section aria-label={`Plot ${plot.plotNumber} details`} className="absolute inset-x-0 bottom-0 z-20 rounded-t-lg bg-ivory shadow-sheet transition-[height] duration-300 landscape:hidden" style={{ height: peekH }}>
           <button onClick={cyclePeek} aria-label="Expand plot details" className="flex w-full justify-center pb-1 pt-2"><span className="h-1 w-10 rounded bg-hairline" /></button>
-          <div className="h-[calc(100%-20px)] overflow-y-auto px-5 pb-[calc(env(safe-area-inset-bottom)+16px)]">{detailBody}</div>
+          <div className={`h-[calc(100%-20px)] overflow-y-auto px-5 pb-[calc(env(safe-area-inset-bottom)+16px)] ${plot.status === 'reserved' ? 'saturate-[.55]' : ''}`}>{detailBody}</div>
         </section>
-        <aside aria-label={`Plot ${plot.plotNumber} details`} className="absolute bottom-0 right-0 top-0 z-20 hidden w-[35%] max-w-[420px] overflow-y-auto border-l border-hairline bg-ivory px-6 py-6 landscape:block">
+        <aside aria-label={`Plot ${plot.plotNumber} details`} className={`absolute bottom-0 right-0 top-0 z-20 hidden w-[35%] max-w-[420px] overflow-y-auto border-l border-hairline bg-ivory px-6 py-6 landscape:block ${plot.status === 'reserved' ? 'saturate-[.55]' : ''}`}>
           {detailBody}
         </aside>
       </>}
