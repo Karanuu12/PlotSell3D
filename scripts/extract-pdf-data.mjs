@@ -61,14 +61,17 @@ for (let n = 1; n <= 103; n++) {
 console.log(`plots extracted: ${plots.length}/103 missing: ${missing.join(', ') || 'none'}`);
 console.log(`amenities: 01=${amen('AMINITY SPACE 01')} 02=${amen('AMINITY SPACE 02')} open=${amen('OPEN SPACE')}`);
 const existingAmen = (() => { try { return JSON.parse(fs.readFileSync(path.join(root, 'src/data/amenities.json'), 'utf8')); } catch { return null; } })();
-const mkAmen = (id, name, sqm, prev) => ({
+const mkAmen = (id, name, sqm, prev, commercial = false) => ({
   id, name, areaSqM: sqm, areaSqFt: sqm ? Math.round(sqm * SQM_TO_SQFT) : null,
-  description: `${name} as shown in the proposed residential layout (Final Sanction Layout No. ADTP/TP/2022/1243, dated 29/03/2022).`,
+  use: commercial ? 'Commercial' : 'Open space',
+  description: commercial
+    ? `${name} — designated for commercial use, as shown in the proposed residential layout (Final Sanction Layout No. ADTP/TP/2022/1243, dated 29/03/2022).`
+    : `${name} as shown in the proposed residential layout (Final Sanction Layout No. ADTP/TP/2022/1243, dated 29/03/2022).`,
   polygon: prev?.polygon ?? null, images: prev?.images ?? [], crop: prev?.crop ?? null, cutout: prev?.cutout ?? null, centroid: prev?.centroid ?? null, verificationStatus: 'pdf-text-layer',
 });
 const amenitiesOut = [
-  mkAmen('amenity-01', 'Amenity Space 01', amen('AMINITY SPACE 01'), existingAmen?.find?.(a => a.id === 'amenity-01')),
-  mkAmen('amenity-02', 'Amenity Space 02', amen('AMINITY SPACE 02'), existingAmen?.find?.(a => a.id === 'amenity-02')),
+  mkAmen('amenity-01', 'Amenity Space 01', amen('AMINITY SPACE 01'), existingAmen?.find?.(a => a.id === 'amenity-01'), true),
+  mkAmen('amenity-02', 'Amenity Space 02', amen('AMINITY SPACE 02'), existingAmen?.find?.(a => a.id === 'amenity-02'), true),
   mkAmen('open-space', 'Open Space', amen('OPEN SPACE'), existingAmen?.find?.(a => a.id === 'open-space')),
 ];
 fs.writeFileSync(path.join(root, 'src/data/plots.json'), JSON.stringify({ _generatedFrom: 'RPSLP-26-26146_Validation_R0-Model.pdf (text layer); regenerate with scripts/extract-pdf-data.mjs', isDemoData: true, recommendedPlotNumbers: RECOMMENDED, plots }, null, 1));

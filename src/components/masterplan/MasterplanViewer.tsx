@@ -19,7 +19,7 @@ const pointInPoly = (x: number, y: number, poly: [number, number][]) => {
 };
 const TF_KEY = 'plotsell-tf';
 
-export default function MasterplanViewer({ onSelectPlot, onSelectAmenity }: { onSelectPlot: (id: string) => void; onSelectAmenity?: (id: string) => void }) {
+export default function MasterplanViewer({ onSelectPlot, onSelectAmenity, onPlotOpenPhotos }: { onSelectPlot: (id: string) => void; onSelectAmenity?: (id: string) => void; onPlotOpenPhotos?: (id: string) => void }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const tf = useRef<Tf>({ x: 0, y: 0, s: 0.1, rot: 0 });
@@ -118,7 +118,11 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity }: { on
     const padScale = 2.4;
     // Selection zoom is capped at +60% beyond the full-screen fit.
     const sTarget = clamp(Math.min(cw / (bounds.width * padScale), ch / (bounds.height * padScale)), fitS.current, fitS.current * 1.6);
-    animateTo({ x: cw / 2 - rx * sTarget, y: ch / 2 - ry * sTarget, s: sTarget, rot }, 550);
+    // Centre the plot in the visible map area: above the bottom sheet (portrait) or right of the left panel (landscape).
+    const portrait = ch > cw;
+    const tx = portrait ? cw / 2 : cw * 0.675;
+    const ty = portrait ? ch * 0.28 : ch / 2;
+    animateTo({ x: tx - rx * sTarget, y: ty - ry * sTarget, s: sTarget, rot }, 550);
   }, [animateTo]);
 
   const saveTf = useCallback(() => { try { sessionStorage.setItem(TF_KEY, JSON.stringify(tf.current)); } catch {} }, []);
@@ -261,14 +265,16 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity }: { on
     if (g.mode === 'pinch') { if (pointers.current.size === 0) { g.mode = 'idle'; window.dispatchEvent(new Event('plotsell-interact')); } return; }
     if (g.mode === 'explore') { g.mode = 'idle'; return; } // keep last highlighted; require a further tap to open
     if (g.mode === 'pan') { g.mode = 'idle'; setScaleUi(tf.current.s); saveTf(); window.dispatchEvent(new Event('plotsell-interact')); return; }
-    // Tap / click (minimal movement)
+    // Tap / click (minimal movement): first tap selects (zoom + info panel);
+    // tapping the already-selected plot again opens its photos page.
     const hit = hitTest(e.clientX, e.clientY);
     if (e.pointerType === 'mouse') {
-      if (hit) selectPlot(hit); else { setHovered(null); setTouch(null); if (selectedId) selectPlot(null); }
+      if (hit) { if (hit === selectedId && hit.startsWith('plot-')) onPlotOpenPhotos?.(hit); else selectPlot(hit); }
+      else { setHovered(null); setTouch(null); if (selectedId) selectPlot(null); }
     } else {
-      if (!hit) { setTouch(null); if (!selectedId) { /* cleared */ } }
-      else if (hit === (touchId || selectedId)) selectPlot(hit); // second tap opens
-      else setTouch(hit); // first tap only highlights
+      if (!hit) { setTouch(null); }
+      else if (hit === selectedId && hit.startsWith('plot-')) onPlotOpenPhotos?.(hit); // second tap -> photos
+      else selectPlot(hit); // first tap -> zoom + panel
     }
     g.mode = 'idle'; setScaleUi(tf.current.s);
   };
@@ -307,7 +313,7 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity }: { on
     <div ref={containerRef} data-testid="masterplan-stage" className="absolute inset-0 overflow-hidden bg-ivory-2 touch-none select-none"
       onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}
       onPointerLeave={(e) => { if (e.pointerType === 'mouse') setHovered(null); }}
-      onWheel={onWheel} onDoubleClick={(e) => { const box = containerRef.current!.getBoundingClientRect(); onWheel({ clientX: e.clientX, clientY: e.clientY, deltaY: -420 } as any); }}
+      onWheel={onWheel} onDoubleClick={(e) => { const hit = hitTest(e.clientX, e.clientY); if (hit?.startsWith('plot-')) { onPlotOpenPhotos?.(hit); return; } onWheel({ clientX: e.clientX, clientY: e.clientY, deltaY: -420 } as any); }}
       onKeyDown={(e) => { if (e.key === 'Escape') { selectPlot(null); setTouch(null); setHovered(null); useStore.getState().setSheet(null); } }}
       tabIndex={0} aria-label="Interactive masterplan. Use the plot list for keyboard selection.">
       {/* one shared transformed stage: every layer lives in image coordinates */}
@@ -329,7 +335,30 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity }: { on
         <div className="pointer-events-none absolute inset-0" style={{ opacity: recOnly ? 0.35 : activeId ? 0.6 : 1, transition: 'opacity 300ms ease' }}>
           {PLOTS.map(p => {
             if (p.id === activeId || (p.status !== 'sold' && p.status !== 'reserved')) return null;
-            return cutoutImg(p, { filter: 'grayscale(1) brightness(.82)', opacity: p.status === 'sold' ? 0.55 : 0.42 }, p.id + '-grey');
+            if (p.status === 'reserved') {
+              // Booked: fully greyscale plot + red diagonal stripes masked to the exact plot shape.
+              return (
+                <span key={p.id}>
+                  {cutoutImg(p, { filter: 'grayscale(1) brightness(.8) contrast(1.02)', opacity: 0.95 }, p.id + '-grey')}
+                  <span aria-hidden style={{
+                    position: 'absolute', left: p.crop.left, top: p.crop.top, width: p.crop.width, height: p.crop.height,
+                    background: 'repeating-linear-gradient(45deg, rgba(205,28,28,.92) 0 7px, rgba(205,28,28,0) 7px 16px)',
+                    WebkitMaskImage: `url(${p.enhancedAsset})`, maskImage: `url(${p.enhancedAsset})`,
+                    WebkitMaskSize: `${p.crop.width}px ${p.crop.height}px`, maskSize: `${p.crop.width}px ${p.crop.height}px`,
+                    WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat',
+                  }} />
+                </span>
+              );
+            }
+            return cutoutImg(p, { filter: 'grayscale(1) brightness(.78)', opacity: 0.82 }, p.id + '-grey');
+          })}
+        </div>
+        {/* Recommended base layer: the plot PNG itself brightened/saturated at all times,
+            so it never looks like a dark booked plot at the bottom of the pulse. */}
+        <div className="pointer-events-none absolute inset-0" style={{ opacity: activeId ? 0.5 : 1, transition: 'opacity 300ms ease' }}>
+          {PLOTS.map(p => {
+            if (!p.recommended || p.status === 'sold' || p.id === activeId) return null;
+            return cutoutImg(p, { filter: 'brightness(1.28) saturate(1.42) contrast(1.04)', opacity: 1 }, p.id + '-recbase');
           })}
         </div>
         <div className="pointer-events-none absolute inset-0" style={{ opacity: !showRecommended ? 0 : activeId ? 0.4 : 1, transition: 'opacity 300ms ease' }}>

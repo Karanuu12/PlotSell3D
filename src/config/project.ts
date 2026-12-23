@@ -95,7 +95,7 @@ export const hasPublicPricing = FEATURES.publicPricing && PLOTS.some(p => p.pric
 export const RECOMMENDED_PLOT_NUMBERS: number[] = (plotsRaw as any).recommendedPlotNumbers ?? PLOTS.filter(p => p.recommended).map(p => p.plotNumber);
 
 export interface Amenity {
-  id: string; name: string; areaSqFt: number | null; areaSqM: number | null;
+  id: string; name: string; use?: string; areaSqFt: number | null; areaSqM: number | null;
   description: string; polygon: [number, number][] | null; images: string[];
   crop?: { left: number; top: number; width: number; height: number }; cutout?: string; centroid?: { x: number; y: number };
   bounds?: { x: number; y: number; width: number; height: number };

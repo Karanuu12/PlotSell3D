@@ -4,7 +4,8 @@
   "name": "Amenity Space 01",
   "areaSqM": 923.782,
   "areaSqFt": 9943,
-  "description": "Amenity Space 01 as shown in the proposed residential layout (Final Sanction Layout No. ADTP/TP/2022/1243, dated 29/03/2022).",
+  "use": "Commercial",
+  "description": "Amenity Space 01 — designated for commercial use, as shown in the proposed residential layout (Final Sanction Layout No. ADTP/TP/2022/1243, dated 29/03/2022).",
   "polygon": [
    [
     1535,
@@ -64,7 +65,8 @@
   "name": "Amenity Space 02",
   "areaSqM": 1218.22,
   "areaSqFt": 13113,
-  "description": "Amenity Space 02 as shown in the proposed residential layout (Final Sanction Layout No. ADTP/TP/2022/1243, dated 29/03/2022).",
+  "use": "Commercial",
+  "description": "Amenity Space 02 — designated for commercial use, as shown in the proposed residential layout (Final Sanction Layout No. ADTP/TP/2022/1243, dated 29/03/2022).",
   "polygon": [
    [
     2048,
@@ -117,6 +119,7 @@
   "name": "Open Space",
   "areaSqM": 2170.419,
   "areaSqFt": 23362,
+  "use": "Open space",
   "description": "Open Space as shown in the proposed residential layout (Final Sanction Layout No. ADTP/TP/2022/1243, dated 29/03/2022).",
   "polygon": [
    [

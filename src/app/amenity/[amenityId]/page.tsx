@@ -27,6 +27,7 @@ export default function AmenityPage({ params }: { params: Promise<{ amenityId: s
           <div className="px-5 py-5">
             <p className="text-[11px] font-semibold tracking-[0.14em] text-muted">AMENITY</p>
             <h1 className="mt-1 font-display text-[34px] font-light leading-tight">{a!.name}</h1>
+            {a!.use && <p className="mt-1 inline-block rounded border border-champagne px-2 py-0.5 text-[12px] font-semibold text-champagne">{a!.use} use</p>}
             {a!.areaSqFt && <p className="mt-1 text-[16px] chip-num">{a!.areaSqFt.toLocaleString('en-IN')} sq ft</p>}
             <p className="mt-3 text-[15px] leading-relaxed">{a!.description}</p>
             {nearby.length > 0 && <>

@@ -6,18 +6,31 @@ import { useStore } from '@/store/experience';
 import { Sheet, PrimaryButton, SecondaryButton, TextButton, Chip, labelCls, IconButton } from '@/components/ui/ui';
 import { rankPlots, featuredPlots, type Prefs } from '@/lib/recommendation';
 import { whatsappLink, plotUrl } from '@/lib/share';
+import { exactPlotNumber, searchPlots } from '@/lib/searchPlots';
+import { useRouter } from 'next/navigation';
+
+export function OpenPlotButton({ plotNumber }: { plotNumber: number }) {
+  const router = useRouter();
+  return (
+    <button onClick={() => { close(); router.push(`/plot/${plotNumber}`); }}
+      className="mt-2 flex min-h-12 w-full items-center justify-center rounded bg-charcoal px-4 text-[15px] font-medium text-ivory">
+      Open Plot {plotNumber} photos →
+    </button>
+  );
+}
 
 // Dynamic-import consumers should lazy load this module (see Experience).
 export const close = () => useStore.getState().setSheet(null);
 export const pickPlot = (id: string) => { useStore.getState().setSheet(null); (window as any).__plotsell3d?.selectPlot(id); };
 
 export function statusLine(p: Plot) { return STATUS_LABEL[p.status]; }
-export function PlotRow({ p, onPick }: { p: Plot; onPick?: () => void }) {
+export function PlotRow({ p, onPick, openPhotos }: { p: Plot; onPick?: () => void; openPhotos?: boolean }) {
   const { shortlist, toggleShortlist, compare, toggleCompare } = useStore.getState();
   const [tick, setTick] = useState(0);
+  const router = useRouter();
   return (
     <div className="flex items-center gap-3 border-b border-hairline py-3">
-      <button className="min-w-0 flex-1 text-left" onClick={() => { pickPlot(p.id); onPick?.(); }}>
+      <button className="min-w-0 flex-1 text-left" onClick={() => { if (openPhotos) { close(); router.push(`/plot/${p.plotNumber}`); } else { pickPlot(p.id); onPick?.(); } }}>
         <span className="font-display text-[20px]">Plot {p.plotNumber}</span>
         <span className="block truncate text-[13px] text-muted">{areaLabel(p)}{p.primaryFacing ? ` · ${p.primaryFacing} facing` : ''} · {statusLine(p)}{p.featured ? ' · Featured' : ''}</span>
       </button>
@@ -31,12 +44,18 @@ export function PlotRow({ p, onPick }: { p: Plot; onPick?: () => void }) {
 
 export function PlotListSheet() {
   const [q, setQ] = useState('');
-  const list = PLOTS.filter(p => !q || String(p.plotNumber).includes(q.replace(/\D/g, '')) || p.id.includes(q.toLowerCase()));
+  const router = useRouter();
+  const exact = exactPlotNumber(q);
+  const list = q.trim() ? searchPlots(q, 40) : PLOTS;
   return <Sheet title="All plots" onClose={close} tall>
-    <label className={labelCls} htmlFor="plot-search">SEARCH BY PLOT NUMBER</label>
-    <input id="plot-search" value={q} onChange={e => setQ(e.target.value)} inputMode="numeric" placeholder="e.g. 24" className="mt-2 min-h-12 w-full rounded border border-hairline bg-transparent px-3" />
+    <form onSubmit={(e) => { e.preventDefault(); if (exact) { close(); router.push(`/plot/${exact.plotNumber}`); } }}>
+      <label className={labelCls} htmlFor="plot-search">SEARCH PLOTS</label>
+      <input id="plot-search" value={q} onChange={e => setQ(e.target.value)} placeholder="e.g. 24, east facing, available…" className="mt-2 min-h-12 w-full rounded border border-hairline bg-transparent px-3" />
+    </form>
+    {exact && <OpenPlotButton plotNumber={exact.plotNumber} />}
+    {q.trim() && !exact && <p className="mt-3 text-sm text-muted">Similar plots for “{q.trim()}”:</p>}
     <p className="mt-3 text-sm text-muted">{list.length} plots</p>
-    {list.map(p => <PlotRow key={p.id} p={p} />)}
+    {list.map(p => <PlotRow key={p.id} p={p} openPhotos />)}
   </Sheet>;
 }
 
@@ -57,9 +76,15 @@ export function FiltersSheet() {
   }), [q, statuses, corner, featuredOnly, facings]);
   const anyFilter = q || statuses.length || corner != null || featuredOnly || facings.length;
   const apply = () => { setFilterIds(anyFilter ? matching.map(p => p.id) : null); setRecommended(showRecommended ? recommendedIds : []); close(); };
+  const exact = exactPlotNumber(q);
+  const suggestions = q.trim() && !exact ? searchPlots(q, 6) : [];
   return <Sheet title="Search & filters" onClose={close}>
-    <label className={labelCls} htmlFor="f-num">PLOT NUMBER</label>
-    <input id="f-num" value={q} onChange={e => setQ(e.target.value)} inputMode="numeric" placeholder="e.g. 24" className="mt-2 min-h-12 w-full rounded border border-hairline bg-transparent px-3" />
+    <form onSubmit={(e) => { e.preventDefault(); if (exact) { close(); window.location.href = `/plot/${exact.plotNumber}`; } }}>
+      <label className={labelCls} htmlFor="f-num">SEARCH PLOTS</label>
+      <input id="f-num" value={q} onChange={e => setQ(e.target.value)} placeholder="e.g. 24, east facing, available…" className="mt-2 min-h-12 w-full rounded border border-hairline bg-transparent px-3" />
+    </form>
+    {exact && <OpenPlotButton plotNumber={exact.plotNumber} />}
+    {suggestions.map(p => <PlotRow key={p.id} p={p} openPhotos />)}
     <p className={`${labelCls} mt-5`}>AVAILABILITY</p>
     <div className="mt-2 flex flex-wrap gap-2">{(['available', 'reserved', 'sold', 'not_released', 'unknown'] as const).map(s => (
       <Chip key={s} active={statuses.includes(s)} onClick={() => setStatuses(statuses.includes(s) ? statuses.filter(x => x !== s) : [...statuses, s])}>{STATUS_LABEL[s]}</Chip>))}

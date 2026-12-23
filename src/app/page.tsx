@@ -86,11 +86,18 @@ export default function Home() {
         ))}
       </ul>
     </div>
-    <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-hairline pt-4 text-[14px]">
-      <div><dt className={labelCls}>DIMENSIONS</dt><dd className="mt-0.5">{plot.dimensions ?? sampleDimensionsForPlot(plot.plotNumber, plot.areaSqFt) ?? 'To be confirmed'}</dd></div>
-      <div><dt className={labelCls}>FACING</dt><dd className="mt-0.5">{plot.primaryFacing ?? 'To be confirmed'}{plot.additionalFacings?.length ? `, ${plot.additionalFacings.join(', ')}` : ''}</dd></div>
-      <div><dt className={labelCls}>ROAD WIDTH</dt><dd className="mt-0.5">{plot.roadWidthFt ? `${plot.roadWidthFt} ft` : 'To be confirmed'}</dd></div>
-      <div><dt className={labelCls}>CORNER PLOT</dt><dd className="mt-0.5">{plot.cornerPlot ? 'Yes' : 'No'}</dd></div>
+    <dl className="mt-4 border-t border-hairline text-[15px]">
+      {([
+        ['DIMENSIONS', plot.dimensions ?? sampleDimensionsForPlot(plot.plotNumber, plot.areaSqFt) ?? 'To be confirmed'],
+        ['FACING', plot.primaryFacing ?? 'To be confirmed'],
+        ['ROAD WIDTH', plot.roadWidthFt ? `${plot.roadWidthFt} ft` : 'To be confirmed'],
+        ['CORNER PLOT', plot.cornerPlot ? 'Yes' : 'No'],
+      ] as const).map(([k, v]) => (
+        <div key={k} className="flex items-baseline justify-between gap-4 border-b border-hairline/60 py-2.5">
+          <dt className={labelCls}>{k}</dt>
+          <dd className="text-right text-[17px] font-medium chip-num">{v}</dd>
+        </div>
+      ))}
     </dl>
     <div className="mt-4">
       <WhatsAppLink href={wa ?? BUILDER.phoneHref}>Enquire on WhatsApp</WhatsAppLink>
@@ -111,7 +118,8 @@ export default function Home() {
   return (
     <main className="relative h-[100dvh] overflow-hidden bg-ivory">
       <MasterplanViewer
-        onSelectPlot={() => { setChromeMin(true); /* selection zooms + panel/PiP; tapping the PiP opens the plot page */ }}
+        onSelectPlot={() => { setChromeMin(true); /* first tap/click: zoom + info panel + PiP */ }}
+        onPlotOpenPhotos={(id) => { const p = PLOT_BY_STR_ID.get(id); if (p) router.push(`/plot/${p.plotNumber}`); }}
         onSelectAmenity={(id) => { setChromeMin(true); setTimeout(() => router.push(`/amenity/${id}`), 480); }} />
       {/* header slides away on map interaction / short landscape screens; mini pill brings it back */}
       {chromeMin && (
@@ -144,7 +152,7 @@ export default function Home() {
         </div>
       </header>
       {/* filter chips + legend */}
-      <div className="absolute left-4 top-[calc(env(safe-area-inset-top)+86px)] z-20 flex flex-col items-start gap-1.5 sm:top-[calc(env(safe-area-inset-top)+104px)] [@media(orientation:landscape)_and_(max-height:520px)]:top-auto [@media(orientation:landscape)_and_(max-height:520px)]:bottom-[calc(env(safe-area-inset-bottom)+12px)]" role="group" aria-label="Plot filters">
+      <div className={`absolute left-4 top-[calc(env(safe-area-inset-top)+86px)] z-20 flex flex-col items-start gap-1.5 sm:top-[calc(env(safe-area-inset-top)+104px)] [@media(orientation:landscape)_and_(max-height:520px)]:top-auto [@media(orientation:landscape)_and_(max-height:520px)]:bottom-[calc(env(safe-area-inset-bottom)+12px)] ${plot ? 'landscape:hidden' : ''}`} role="group" aria-label="Plot filters">
         <div className="flex gap-1.5">
           <button onClick={() => { useStore.getState().setFilterIds(null); useStore.getState().setRecOnly(false); }} aria-pressed={!filterIds && !recOnly} className={`min-h-11 rounded border px-3 text-[13px] font-medium ${!filterIds && !recOnly ? 'border-charcoal bg-charcoal text-ivory' : 'border-hairline bg-ivory/95'}`}>All</button>
           <button onClick={() => { useStore.getState().setFilterIds(PLOTS.filter(p => p.status === 'available').map(p => p.id)); useStore.getState().setRecOnly(false); }} aria-pressed={!!filterIds && !recOnly} className={`min-h-11 rounded border px-3 text-[13px] font-medium ${filterIds && !recOnly ? 'border-charcoal bg-charcoal text-ivory' : 'border-hairline bg-ivory/95'}`}>Available</button>
@@ -154,7 +162,8 @@ export default function Home() {
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded bg-ivory/85 px-2 py-1 text-[11px] text-charcoal [@media(orientation:landscape)_and_(max-height:520px)]:hidden">
           <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-[2px] border-2 border-[#E8B84B]" /> Recommended</span>
           <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-[2px] border-2 border-[#14B8A6]" /> East / North facing</span>
-          <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-[2px] bg-[#9A958C]" /> Sold / Booked</span>
+          <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-[2px]" style={{ background: 'repeating-linear-gradient(45deg,#CD1C1C 0 2px,#9A958C 2px 5px)' }} /> Booked</span>
+          <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-[2px] bg-[#9A958C]" /> Sold</span>
         </p>
         {IS_DEMO_DATA && <p className="rounded bg-ivory/85 px-2 py-1 text-[11px] text-muted [@media(orientation:landscape)_and_(max-height:520px)]:hidden">Sample availability</p>}
       </div>
@@ -167,7 +176,7 @@ export default function Home() {
       {plot && sheet == null && (() => {
         const pipImg = imagesForPlot(plot).all[0];
         return (
-          <div className="absolute bottom-[calc(52dvh+24px)] left-4 z-30 w-[164px] landscape:bottom-[calc(env(safe-area-inset-bottom)+84px)] sm:w-[200px] [@media(orientation:landscape)_and_(max-height:520px)]:w-[148px] [@media(orientation:landscape)_and_(max-height:520px)]:bottom-[calc(env(safe-area-inset-bottom)+64px)]" style={{ animation: 'fade-in 220ms ease' }}>
+          <div className="absolute bottom-[calc(52dvh+24px)] left-4 z-30 w-[164px] landscape:bottom-[calc(env(safe-area-inset-bottom)+84px)] landscape:left-[calc(35%+16px)] sm:w-[200px] [@media(orientation:landscape)_and_(max-height:520px)]:w-[148px] [@media(orientation:landscape)_and_(max-height:520px)]:bottom-[calc(env(safe-area-inset-bottom)+64px)]" style={{ animation: 'fade-in 220ms ease' }}>
             <button onClick={() => router.push(`/plot/${plot.plotNumber}`)} aria-label={`View Plot ${plot.plotNumber} details`} className="block w-full overflow-hidden rounded border border-hairline bg-ivory text-left shadow-sheet">
               {pipImg && <img src={pipImg.variants['828']} alt="" className="aspect-[4/3] w-full object-cover [@media(orientation:landscape)_and_(max-height:520px)]:aspect-[16/9]" />}
               <span className="block px-3 py-2">
@@ -187,7 +196,7 @@ export default function Home() {
           <button onClick={cyclePeek} aria-label="Expand plot details" className="flex w-full justify-center pb-1 pt-2"><span className="h-1 w-10 rounded bg-hairline" /></button>
           <div className="h-[calc(100%-20px)] overflow-y-auto px-5 pb-[calc(env(safe-area-inset-bottom)+16px)]">{detailBody}</div>
         </section>
-        <aside aria-label={`Plot ${plot.plotNumber} details`} className="absolute bottom-0 right-0 top-0 z-20 hidden w-[35%] max-w-[420px] overflow-y-auto border-l border-hairline bg-ivory px-6 py-6 landscape:block">
+        <aside aria-label={`Plot ${plot.plotNumber} details`} className="absolute bottom-0 left-0 top-0 z-20 hidden w-[35%] max-w-[420px] overflow-y-auto border-r border-hairline bg-ivory px-6 py-6 landscape:block">
           {detailBody}
         </aside>
       </>}

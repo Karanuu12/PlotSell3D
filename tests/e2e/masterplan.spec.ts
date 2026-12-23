@@ -70,19 +70,28 @@ test('plot page shows PDF area in sq ft and WhatsApp link', async ({ page }) => 
   await page.screenshot({ path: `test-results/plot21-${page.viewportSize()!.width}.png` });
 });
 
-test('mobile first tap highlights only, second tap opens', async ({ page }) => {
+test('mobile first tap selects (zoom+panel), second tap opens photos', async ({ page }) => {
   test.skip(page.viewportSize()!.width > 900, 'mobile only');
   const p = await pointFor(page, 'plot-052');
   await page.touchscreen.tap(p.x, p.y);
-  await page.waitForTimeout(400);
-  await expect(page.getByRole('button', { name: /View surroundings/ })).toHaveCount(0);
-  await page.touchscreen.tap(p.x, p.y);
   const pip = page.getByRole('button', { name: /View Plot 52 details/ });
   await expect(pip).toBeVisible({ timeout: 8000 });
-  await pip.tap();
+  await expect.poll(() => page.getByText('NEARBY HIGHLIGHTS').evaluateAll(els => els.some(e => (e as HTMLElement).offsetParent !== null))).toBeTruthy();
+  await page.waitForTimeout(700); // let focus zoom settle
+  const p2 = await pointFor(page, 'plot-052');
+  await page.touchscreen.tap(p2.x, p2.y);
   await page.waitForURL('**/plot/52', { timeout: 8000 });
   await expect(page.getByRole('link', { name: /Enquire on WhatsApp/ })).toBeVisible();
   await page.screenshot({ path: `test-results/mobile-selected-${page.viewportSize()!.width}.png` });
+});
+
+test('search exact number opens plot page; text shows suggestions', async ({ page }) => {
+  await page.getByRole('button', { name: /Search \/ Filter|Search and filter/i }).first().click();
+  await page.fill('#f-num', 'east');
+  await expect(page.getByText('East facing').first()).toBeVisible();
+  await page.fill('#f-num', '24');
+  await page.getByRole('button', { name: /Open Plot 24 photos/ }).click();
+  await page.waitForURL('**/plot/24', { timeout: 8000 });
 });
 
 test('deep link selects plot', async ({ page }) => {
