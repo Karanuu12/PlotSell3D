@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
-import { Menu, Search, Heart, Share2, Images, X, Phone, MapPin } from 'lucide-react';
+import { Menu, Search, Heart, Share2, Images, X, Phone } from 'lucide-react';
 import MasterplanViewer from '@/components/masterplan/MasterplanViewer';
 import { BUILDER, IS_DEMO_DATA, PLOTS, PLOT_BY_STR_ID, PROJECT, STATUS_LABEL, areaLabel } from '@/config/project';
 import { useStore, hydrateLists } from '@/store/experience';
@@ -34,15 +34,6 @@ export default function Home() {
   const recommendedIds = useStore(s => s.recommendedIds);
   const filterIds = useStore(s => s.filterIds);
   const [peek, setPeek] = useState<Peek>('peek');
-  const [chromeMin, setChromeMin] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia('(orientation: landscape) and (max-height: 520px)');
-    const apply = () => { if (mq.matches) setChromeMin(true); };
-    apply(); mq.addEventListener('change', apply);
-    const onInteract = () => setChromeMin(true);
-    window.addEventListener('plotsell-interact', onInteract);
-    return () => { mq.removeEventListener('change', apply); window.removeEventListener('plotsell-interact', onInteract); };
-  }, []);
 
   const plot = selectedId ? PLOT_BY_STR_ID.get(selectedId) : null;
   const rec = useMemo(() => plot ? recommendedIds.find(r => r.id === plot.id) : null, [plot, recommendedIds]);
@@ -86,6 +77,9 @@ export default function Home() {
     </div>
     {plot.featured && <p className="mt-2 text-[13px] font-medium text-champagne">Developer’s pick{plot.featuredReason ? ` — ${plot.featuredReason}` : ''}</p>}
     {rec && rec.reasons.length > 0 && <p className="mt-2 text-[13px] text-muted">Recommended: {rec.reasons.join(' · ')}</p>}
+    <div className="mt-3">
+      <WhatsAppLink href={wa ?? BUILDER.phoneHref}>Enquire on WhatsApp</WhatsAppLink>
+    </div>
     <div className="mt-3" aria-label="Nearby highlights (sample)">
       <p className={labelCls}>NEARBY HIGHLIGHTS</p>
       <ul className="mt-1.5 flex flex-wrap gap-1.5">
@@ -123,9 +117,6 @@ export default function Home() {
         ))}
       </div>
     </div>
-    <div className="mt-4">
-      <WhatsAppLink href={wa ?? BUILDER.phoneHref}>Enquire on WhatsApp</WhatsAppLink>
-    </div>
     <div className="mt-3 flex items-center gap-2">
       <button onClick={() => router.push(`/plot/${plot.plotNumber}`)} aria-label={`View photos of Plot ${plot.plotNumber}`} className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded border border-hairline text-[14px] font-medium"><Images size={17} strokeWidth={1.5} /> Photos</button>
       <button onClick={() => toggleShortlist(plot.id)} aria-pressed={shortlist.includes(plot.id)} aria-label="Shortlist plot" className="flex h-12 w-12 items-center justify-center rounded border border-hairline"><Heart size={18} strokeWidth={1.5} fill={shortlist.includes(plot.id) ? '#A9853F' : 'none'} /></button>
@@ -142,22 +133,11 @@ export default function Home() {
   return (
     <main className="relative h-[100dvh] overflow-hidden bg-ivory">
       <MasterplanViewer
-        onSelectPlot={(id) => { setChromeMin(true); const p = PLOT_BY_STR_ID.get(id); if (p) router.prefetch(`/plot/${p.plotNumber}`); /* first tap/click: zoom + info panel + PiP */ }}
+        onSelectPlot={(id) => { const p = PLOT_BY_STR_ID.get(id); if (p) router.prefetch(`/plot/${p.plotNumber}`); /* first tap/click: zoom + info panel + PiP */ }}
         onPlotOpenPhotos={(id) => { const p = PLOT_BY_STR_ID.get(id); if (p) router.push(`/plot/${p.plotNumber}`); }}
-        onSelectAmenity={(id) => { setChromeMin(true); setTimeout(() => router.push(`/amenity/${id}`), 480); }} />
-      {/* header slides away on map interaction / short landscape screens; mini pill brings it back */}
-      {chromeMin && (
-        <div className="absolute left-3 top-[calc(env(safe-area-inset-top)+10px)] z-30 flex items-center gap-1 rounded-full border border-hairline bg-ivory/95 p-1 shadow-sm" style={{ animation: 'fade-in 200ms ease' }}>
-          <button onClick={() => setChromeMin(false)} aria-label="Show header" className="flex h-9 items-center px-1.5">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={BUILDER.logo} alt="" className="h-7 w-auto" />
-          </button>
-          <a href={BUILDER.phoneHref} aria-label="Call Sanmitra Developers" className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline"><Phone size={16} strokeWidth={1.5} /></a>
-          <a href={`https://wa.me/${BUILDER.whatsappNumber}?text=${encodeURIComponent(`Hello, I am interested in ${BUILDER.project.nameShort}. Please share details.`)}`} target="_blank" rel="noreferrer" aria-label="WhatsApp enquiry" className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1FA855]"><WhatsAppBadge className="h-6 w-6" /></a>
-          <button onClick={() => setSheet('menu')} aria-label="Menu" className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline"><Menu size={17} strokeWidth={1.5} /></button>
-        </div>
-      )}
-      <header className="absolute inset-x-0 top-0 z-20 border-b border-hairline bg-ivory transition-transform duration-300" style={{ paddingTop: 'env(safe-area-inset-top)', transform: chromeMin ? 'translateY(-105%)' : 'translateY(0)', pointerEvents: chromeMin ? 'none' : 'auto' }}>
+        onSelectAmenity={(id) => { setTimeout(() => router.push(`/amenity/${id}`), 480); }} />
+      {/* Static header: always visible with logo, Call, WhatsApp and Location */}
+      <header className="absolute inset-x-0 top-0 z-30 border-b border-hairline bg-ivory" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
         <div className="flex items-center justify-between gap-2 px-3 py-2 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -170,7 +150,7 @@ export default function Home() {
           <nav className="flex shrink-0 items-center gap-1.5 sm:gap-2" aria-label="Contact">
             <a href={BUILDER.phoneHref} aria-label={`Call Sanmitra Developers ${BUILDER.phoneDisplay}`} className="flex h-11 items-center gap-1.5 rounded border border-hairline px-2.5 text-[13px] font-medium sm:px-3.5 sm:text-[14px]"><Phone size={16} strokeWidth={1.5} /> <span className="hidden min-[400px]:inline">Call</span></a>
             <a href={`https://wa.me/${BUILDER.whatsappNumber}?text=${encodeURIComponent(`Hello, I am interested in ${BUILDER.project.nameShort}. Please share details.`)}`} target="_blank" rel="noreferrer" aria-label="WhatsApp enquiry" className="flex h-11 items-center gap-1.5 rounded bg-[#1FA855] px-2.5 text-[13px] font-semibold text-white sm:px-3.5 sm:text-[14px]"><WhatsAppBadge className="h-6 w-6" /> <span className="hidden min-[400px]:inline">WhatsApp</span></a>
-            <a href={BUILDER.mapsQuery} target="_blank" rel="noreferrer" aria-label="Project location on Google Maps" className="flex h-11 items-center gap-1.5 rounded border border-hairline px-2.5 text-[13px] font-medium sm:px-3.5 sm:text-[14px]"><MapPin size={16} strokeWidth={1.5} /> <span className="hidden min-[400px]:inline">Location</span></a>
+            <a href={BUILDER.mapsQuery} target="_blank" rel="noreferrer" aria-label="Project location on Google Maps" className="flex h-11 items-center gap-1.5 rounded border border-hairline px-2.5 text-[13px] font-medium sm:px-3.5 sm:text-[14px]"><img src="/google-maps-pin.png" alt="" className="h-5 w-5 shrink-0 object-contain" /> <span className="hidden min-[400px]:inline">Location</span></a>
             <IconButton label="Menu" onClick={() => setSheet('menu')}><Menu size={19} strokeWidth={1.5} /></IconButton>
           </nav>
         </div>
@@ -219,7 +199,7 @@ export default function Home() {
           <button onClick={cyclePeek} aria-label="Expand plot details" className="flex w-full justify-center pb-1 pt-2"><span className="h-1 w-10 rounded bg-hairline" /></button>
           <div className={`h-[calc(100%-20px)] overflow-y-auto px-5 pb-[calc(env(safe-area-inset-bottom)+16px)] ${plot.status === 'reserved' ? 'saturate-[.55]' : ''}`}>{detailBody}</div>
         </section>
-        <aside aria-label={`Plot ${plot.plotNumber} details`} className={`absolute bottom-0 right-0 top-0 z-20 hidden w-[35%] max-w-[420px] overflow-y-auto border-l border-hairline bg-ivory px-6 py-6 landscape:block ${plot.status === 'reserved' ? 'saturate-[.55]' : ''}`}>
+        <aside aria-label={`Plot ${plot.plotNumber} details`} className={`absolute bottom-0 right-0 top-0 z-20 hidden w-[35%] max-w-[420px] overflow-y-auto border-l border-hairline bg-ivory px-6 pb-6 pt-[96px] landscape:block ${plot.status === 'reserved' ? 'saturate-[.55]' : ''}`}>
           {detailBody}
         </aside>
       </>}
