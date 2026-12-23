@@ -9,6 +9,7 @@ import { sharePlot } from '@/components/plots/Sheets';
 import ZoomGallery from '@/components/gallery/ZoomGallery';
 import BuilderFooter from '@/components/ui/Footer';
 import { labelCls, WhatsAppLink } from '@/components/ui/ui';
+import FullscreenButton from '@/components/ui/FullscreenButton';
 import { sampleDimensionsForPlot } from '@/lib/sampleAmenities';
 import { neighboursOf } from '@/lib/neighbours';
 import { loadOverridesFromServer } from '@/lib/applyOverrides';
@@ -108,6 +109,7 @@ export default function PlotDetail({ plot }: { plot: Plot }) {
 
   return (
     <div className="flex h-[100dvh] flex-col bg-ivory lg:flex-row">
+      <FullscreenButton className="bottom-[calc(env(safe-area-inset-bottom)+84px)]" />
       <div className="relative min-h-0 flex-1">
         <Link href={`/?plot=${plot.id}`} className="absolute left-4 top-[calc(env(safe-area-inset-top)+12px)] z-20 flex h-11 w-11 items-center justify-center rounded border border-hairline bg-ivory/95" aria-label="Back to masterplan"><ArrowLeft size={19} strokeWidth={1.5} /></Link>
         <ZoomGallery images={images} labelPrefix={(g, i) => plotImages.length ? 'Plot surroundings' : 'Nearby'} />

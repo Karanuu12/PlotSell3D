@@ -7,6 +7,7 @@ import { AMENITY_BY_ID, BUILDER, MANIFEST, PLOTS, areaLabel, formatAreaDual } fr
 import ZoomGallery from '@/components/gallery/ZoomGallery';
 import BuilderFooter from '@/components/ui/Footer';
 import { WhatsAppLink } from '@/components/ui/ui';
+import FullscreenButton from '@/components/ui/FullscreenButton';
 
 export default function AmenityPage({ params }: { params: Promise<{ amenityId: string }> }) {
   const { amenityId } = use(params);
@@ -18,6 +19,7 @@ export default function AmenityPage({ params }: { params: Promise<{ amenityId: s
   const wa = `https://wa.me/${BUILDER.whatsappNumber}?text=${encodeURIComponent(`Hello, I am interested in ${BUILDER.project.nameShort} (Amenity: ${a!.name}). Please share details.`)}`;
   return (
     <div className="flex h-[100dvh] flex-col bg-ivory lg:flex-row">
+      <FullscreenButton className="bottom-[calc(env(safe-area-inset-bottom)+84px)]" />
       <div className="relative h-[44dvh] shrink-0 lg:h-auto lg:flex-1">
         <Link href="/" className="absolute left-4 top-[calc(env(safe-area-inset-top)+12px)] z-20 flex h-11 w-11 items-center justify-center rounded border border-hairline bg-ivory/95" aria-label="Back to masterplan"><ArrowLeft size={19} strokeWidth={1.5} /></Link>
         <ZoomGallery images={images} labelPrefix={() => a!.name} />

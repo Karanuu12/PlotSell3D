@@ -9,6 +9,7 @@ import { useStore, hydrateLists } from '@/store/experience';
 import { whatsappLink, imagesForPlot } from '@/lib/share';
 import { sharePlot, pickPlot } from '@/components/plots/Sheets';
 import { IconButton, labelCls, WhatsAppBadge, WhatsAppLink } from '@/components/ui/ui';
+import FullscreenButton from '@/components/ui/FullscreenButton';
 import { sampleAmenitiesForPlot, sampleDimensionsForPlot } from '@/lib/sampleAmenities';
 import { neighboursOf } from '@/lib/neighbours';
 import { loadOverridesFromServer } from '@/lib/applyOverrides';
@@ -214,6 +215,7 @@ export default function Home() {
       {sheet === 'enquiry' && <EnquirySheet plot={plot} />}
       {sheet === 'info' && <InfoSheet />}
       <style>{`@media (orientation: landscape) and (max-height: 600px) { .portrait-sheet { display: none !important; } }`}</style>
+      <FullscreenButton />
     </main>
   );
 }

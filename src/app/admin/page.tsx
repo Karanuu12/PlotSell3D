@@ -5,6 +5,7 @@ import { Lock, LogOut, RotateCcw, Save, Check } from 'lucide-react';
 import { PLOTS, STATUS_LABEL, areaLabel } from '@/config/project';
 import { applyOverrides } from '@/lib/applyOverrides';
 import { PrimaryButton, SecondaryButton, TextButton, labelCls, Spinner } from '@/components/ui/ui';
+import FullscreenButton from '@/components/ui/FullscreenButton';
 
 type Role = 'admin' | 'executive' | null;
 const inputCls = 'mt-1 min-h-12 w-full rounded border border-hairline bg-transparent px-3';
@@ -94,6 +95,7 @@ export default function AdminPage() {
 
   if (checked && !role) return (
     <main className="mx-auto flex min-h-[100dvh] max-w-md flex-col justify-center px-5 py-10">
+      <FullscreenButton />
       <p className={labelCls}>SANMITRA DEVELOPERS</p>
       <h1 className="mt-1 font-display text-[34px] font-light">Panel login</h1>
       <p className="mt-1 text-sm text-muted">Admin and Executive panels use the same editor. Admin additionally can reset data.</p>
@@ -110,6 +112,7 @@ export default function AdminPage() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-6 pb-16">
+      <FullscreenButton />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className={labelCls}>{role === 'admin' ? 'ADMIN PANEL' : 'EXECUTIVE PANEL'}</p>

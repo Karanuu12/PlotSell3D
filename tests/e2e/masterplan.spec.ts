@@ -100,6 +100,15 @@ test('admin login + bulk edit saves and resets', async ({ page }) => {
   await expect(page.getByText('Demo data restored')).toBeVisible();
 });
 
+test('fullscreen button toggles full screen', async ({ page }) => {
+  const btn = page.getByRole('button', { name: 'Enter full screen' });
+  await expect(btn).toBeVisible();
+  await btn.click();
+  await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBeTruthy();
+  await page.getByRole('button', { name: 'Exit full screen' }).click();
+  await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBeFalsy();
+});
+
 test('search exact number opens plot page; text shows suggestions', async ({ page }) => {
   await page.getByRole('button', { name: /Search \/ Filter|Search and filter/i }).first().click();
   await page.fill('#f-num', 'east');
