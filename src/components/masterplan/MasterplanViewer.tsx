@@ -258,9 +258,9 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity }: { on
     const g: any = gesture.current;
     pointers.current.delete(e.pointerId);
     if (g.timer) { clearTimeout(g.timer); g.timer = null; }
-    if (g.mode === 'pinch') { if (pointers.current.size === 0) g.mode = 'idle'; return; }
+    if (g.mode === 'pinch') { if (pointers.current.size === 0) { g.mode = 'idle'; window.dispatchEvent(new Event('plotsell-interact')); } return; }
     if (g.mode === 'explore') { g.mode = 'idle'; return; } // keep last highlighted; require a further tap to open
-    if (g.mode === 'pan') { g.mode = 'idle'; setScaleUi(tf.current.s); saveTf(); return; }
+    if (g.mode === 'pan') { g.mode = 'idle'; setScaleUi(tf.current.s); saveTf(); window.dispatchEvent(new Event('plotsell-interact')); return; }
     // Tap / click (minimal movement)
     const hit = hitTest(e.clientX, e.clientY);
     if (e.pointerType === 'mouse') {
@@ -280,7 +280,7 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity }: { on
     const t = tf.current;
     const s = clamp(t.s * Math.exp(-e.deltaY * 0.0015), fitS.current, fitS.current * 14);
     const [rx, ry] = rotPt(img.x, img.y, t.rot);
-    tf.current = clampTf({ ...t, s, x: lx - rx * s, y: ly - ry * s }, box.width, box.height); apply(); setScaleUi(tf.current.s); saveTf();
+    tf.current = clampTf({ ...t, s, x: lx - rx * s, y: ly - ry * s }, box.width, box.height); apply(); setScaleUi(tf.current.s); saveTf(); window.dispatchEvent(new Event('plotsell-interact'));
   };
 
   const resetView = () => {
@@ -392,7 +392,7 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity }: { on
             onClick={() => selectPlot(p.id)}>Plot {p.plotNumber}</button>
         ))}
       </div>
-      <button type="button" onClick={resetView} className="absolute bottom-[calc(env(safe-area-inset-bottom)+88px)] right-4 z-20 flex h-11 items-center gap-1.5 rounded border border-hairline bg-ivory/95 px-3 text-[13px] font-medium" aria-label="Reset view">
+      <button type="button" onClick={resetView} className="absolute bottom-[calc(env(safe-area-inset-bottom)+88px)] right-4 z-20 flex h-11 items-center gap-1.5 rounded border border-hairline bg-ivory/95 px-3 text-[13px] font-medium [@media(orientation:landscape)_and_(max-height:520px)]:bottom-[calc(env(safe-area-inset-bottom)+64px)] landscape:bottom-[calc(env(safe-area-inset-bottom)+12px)]" aria-label="Reset view">
         Reset view
       </button>
       {!ready && <div className="absolute inset-0 grid place-items-center text-sm text-muted">Loading masterplan…</div>}

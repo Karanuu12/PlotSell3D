@@ -32,6 +32,15 @@ export default function Home() {
   const recommendedIds = useStore(s => s.recommendedIds);
   const filterIds = useStore(s => s.filterIds);
   const [peek, setPeek] = useState<Peek>('peek');
+  const [chromeMin, setChromeMin] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(orientation: landscape) and (max-height: 520px)');
+    const apply = () => { if (mq.matches) setChromeMin(true); };
+    apply(); mq.addEventListener('change', apply);
+    const onInteract = () => setChromeMin(true);
+    window.addEventListener('plotsell-interact', onInteract);
+    return () => { mq.removeEventListener('change', apply); window.removeEventListener('plotsell-interact', onInteract); };
+  }, []);
   const [more, setMore] = useState(false);
   const plot = selectedId ? PLOT_BY_STR_ID.get(selectedId) : null;
   const rec = useMemo(() => plot ? recommendedIds.find(r => r.id === plot.id) : null, [plot, recommendedIds]);
@@ -102,10 +111,21 @@ export default function Home() {
   return (
     <main className="relative h-[100dvh] overflow-hidden bg-ivory">
       <MasterplanViewer
-        onSelectPlot={() => { /* selection only zooms + shows PiP preview; tapping the PiP opens the plot page */ }}
-        onSelectAmenity={(id) => setTimeout(() => router.push(`/amenity/${id}`), 480)} />
-      {/* minimal chrome */}
-      <header className="absolute inset-x-0 top-0 z-20 border-b border-hairline bg-ivory" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+        onSelectPlot={() => { setChromeMin(true); /* selection zooms + panel/PiP; tapping the PiP opens the plot page */ }}
+        onSelectAmenity={(id) => { setChromeMin(true); setTimeout(() => router.push(`/amenity/${id}`), 480); }} />
+      {/* header slides away on map interaction / short landscape screens; mini pill brings it back */}
+      {chromeMin && (
+        <div className="absolute left-3 top-[calc(env(safe-area-inset-top)+10px)] z-30 flex items-center gap-1 rounded-full border border-hairline bg-ivory/95 p-1 shadow-sm" style={{ animation: 'fade-in 200ms ease' }}>
+          <button onClick={() => setChromeMin(false)} aria-label="Show header" className="flex h-9 items-center px-1.5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={BUILDER.logo} alt="" className="h-7 w-auto" />
+          </button>
+          <a href={BUILDER.phoneHref} aria-label="Call Sanmitra Developers" className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline"><Phone size={16} strokeWidth={1.5} /></a>
+          <a href={`https://wa.me/${BUILDER.whatsappNumber}?text=${encodeURIComponent(`Hello, I am interested in ${BUILDER.project.nameShort}. Please share details.`)}`} target="_blank" rel="noreferrer" aria-label="WhatsApp enquiry" className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1FA855]"><WhatsAppBadge className="h-6 w-6" /></a>
+          <button onClick={() => setSheet('menu')} aria-label="Menu" className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline"><Menu size={17} strokeWidth={1.5} /></button>
+        </div>
+      )}
+      <header className="absolute inset-x-0 top-0 z-20 border-b border-hairline bg-ivory transition-transform duration-300" style={{ paddingTop: 'env(safe-area-inset-top)', transform: chromeMin ? 'translateY(-105%)' : 'translateY(0)', pointerEvents: chromeMin ? 'none' : 'auto' }}>
         <div className="flex items-center justify-between gap-2 px-3 py-2 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -124,20 +144,21 @@ export default function Home() {
         </div>
       </header>
       {/* filter chips + legend */}
-      <div className="absolute left-4 top-[calc(env(safe-area-inset-top)+86px)] z-20 flex flex-col items-start gap-1.5 sm:top-[calc(env(safe-area-inset-top)+104px)]" role="group" aria-label="Plot filters">
+      <div className="absolute left-4 top-[calc(env(safe-area-inset-top)+86px)] z-20 flex flex-col items-start gap-1.5 sm:top-[calc(env(safe-area-inset-top)+104px)] [@media(orientation:landscape)_and_(max-height:520px)]:top-auto [@media(orientation:landscape)_and_(max-height:520px)]:bottom-[calc(env(safe-area-inset-bottom)+12px)]" role="group" aria-label="Plot filters">
         <div className="flex gap-1.5">
           <button onClick={() => { useStore.getState().setFilterIds(null); useStore.getState().setRecOnly(false); }} aria-pressed={!filterIds && !recOnly} className={`min-h-11 rounded border px-3 text-[13px] font-medium ${!filterIds && !recOnly ? 'border-charcoal bg-charcoal text-ivory' : 'border-hairline bg-ivory/95'}`}>All</button>
           <button onClick={() => { useStore.getState().setFilterIds(PLOTS.filter(p => p.status === 'available').map(p => p.id)); useStore.getState().setRecOnly(false); }} aria-pressed={!!filterIds && !recOnly} className={`min-h-11 rounded border px-3 text-[13px] font-medium ${filterIds && !recOnly ? 'border-charcoal bg-charcoal text-ivory' : 'border-hairline bg-ivory/95'}`}>Available</button>
           <button onClick={() => { const next = !recOnly; useStore.getState().setRecOnly(next); useStore.getState().setShowRecommended(true); useStore.getState().setFilterIds(next ? PLOTS.filter(p => p.recommended && p.status === 'available').map(p => p.id) : PLOTS.filter(p => p.recommended).map(p => p.id)); }} aria-pressed={recOnly} className={`min-h-11 rounded border px-3 text-[13px] font-medium ${recOnly ? 'border-charcoal bg-charcoal text-ivory' : 'border-hairline bg-ivory/95'}`}>Recommended</button>
+          <button onClick={() => setSheet('filters')} aria-label="Search and filter plots" className="hidden min-h-11 items-center gap-1.5 rounded border border-hairline bg-ivory/95 px-3 text-[13px] font-medium [@media(orientation:landscape)_and_(max-height:520px)]:flex"><Search size={16} strokeWidth={1.5} /> Search{filterIds ? ` · ${filterIds.length}` : ''}</button>
         </div>
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded bg-ivory/85 px-2 py-1 text-[11px] text-charcoal">
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded bg-ivory/85 px-2 py-1 text-[11px] text-charcoal [@media(orientation:landscape)_and_(max-height:520px)]:hidden">
           <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-[2px] border-2 border-[#E8B84B]" /> Recommended</span>
           <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-[2px] border-2 border-[#14B8A6]" /> East / North facing</span>
           <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-[2px] bg-[#9A958C]" /> Sold / Booked</span>
         </p>
-        {IS_DEMO_DATA && <p className="rounded bg-ivory/85 px-2 py-1 text-[11px] text-muted">Sample availability</p>}
+        {IS_DEMO_DATA && <p className="rounded bg-ivory/85 px-2 py-1 text-[11px] text-muted [@media(orientation:landscape)_and_(max-height:520px)]:hidden">Sample availability</p>}
       </div>
-      <button onClick={() => setSheet('filters')} className="absolute bottom-[calc(env(safe-area-inset-bottom)+20px)] left-4 z-20 flex h-12 items-center gap-2 rounded border border-hairline bg-ivory/95 px-4 text-[14px] font-medium shadow-sm" aria-label="Search and filter plots">
+      <button onClick={() => setSheet('filters')} className="absolute bottom-[calc(env(safe-area-inset-bottom)+20px)] left-4 z-20 flex h-12 items-center gap-2 rounded border border-hairline bg-ivory/95 px-4 text-[14px] font-medium shadow-sm [@media(orientation:landscape)_and_(max-height:520px)]:hidden" aria-label="Search and filter plots">
         <Search size={18} strokeWidth={1.5} /> Search / Filter{filterIds ? ` · ${filterIds.length}` : ''}
       </button>
       {shortlist.length > 0 && <button onClick={() => setSheet('shortlist')} className="absolute bottom-[calc(env(safe-area-inset-bottom)+20px)] left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2 rounded border border-hairline bg-ivory/95 px-3 py-2 text-[13px] font-medium sm:flex"><Heart size={16} strokeWidth={1.5} /> Shortlist ({shortlist.length})</button>}
@@ -146,9 +167,9 @@ export default function Home() {
       {plot && sheet == null && (() => {
         const pipImg = imagesForPlot(plot).all[0];
         return (
-          <div className="absolute bottom-[calc(52dvh+24px)] left-4 z-30 w-[164px] landscape:bottom-[calc(env(safe-area-inset-bottom)+84px)] sm:w-[200px]" style={{ animation: 'fade-in 220ms ease' }}>
+          <div className="absolute bottom-[calc(52dvh+24px)] left-4 z-30 w-[164px] landscape:bottom-[calc(env(safe-area-inset-bottom)+84px)] sm:w-[200px] [@media(orientation:landscape)_and_(max-height:520px)]:w-[148px] [@media(orientation:landscape)_and_(max-height:520px)]:bottom-[calc(env(safe-area-inset-bottom)+64px)]" style={{ animation: 'fade-in 220ms ease' }}>
             <button onClick={() => router.push(`/plot/${plot.plotNumber}`)} aria-label={`View Plot ${plot.plotNumber} details`} className="block w-full overflow-hidden rounded border border-hairline bg-ivory text-left shadow-sheet">
-              {pipImg && <img src={pipImg.variants['828']} alt="" className="aspect-[4/3] w-full object-cover" />}
+              {pipImg && <img src={pipImg.variants['828']} alt="" className="aspect-[4/3] w-full object-cover [@media(orientation:landscape)_and_(max-height:520px)]:aspect-[16/9]" />}
               <span className="block px-3 py-2">
                 <span className="font-display text-[20px] leading-none">Plot {plot.plotNumber}</span>
                 <span className="mt-0.5 block text-[12px] text-muted chip-num">{areaLabel(plot)} · {STATUS_LABEL[plot.status]}</span>

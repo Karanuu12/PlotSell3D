@@ -4,9 +4,8 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 
-# Generated web derivatives (recreate with `npm run assets:build`)
-# src/generated/ manifests ARE tracked (the app imports them); public derivatives regenerate from source-assets/.
-public/generated/
+# Generated web derivatives ARE tracked (public/generated/ + src/generated/):
+# the deployed site serves them directly; regenerate with `npm run assets:build` after replacing source assets.
 
 # Test + audit output
 test-results/
