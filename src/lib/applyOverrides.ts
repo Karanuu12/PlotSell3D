@@ -20,11 +20,20 @@ export function applyOverrides(list: any[]) {
   window.dispatchEvent(new Event('plots-updated'));
 }
 
-export async function loadOverridesFromServer() {
-  try {
-    const res = await fetch('/api/plots', { cache: 'no-store' });
-    if (!res.ok) return;
-    const { plots } = await res.json();
-    if (Array.isArray(plots)) applyOverrides(plots);
-  } catch { /* offline/static fallback: bundled plots.json already loaded */ }
+let cachedPromise: Promise<void> | null = null;
+let cachedAt = 0;
+
+export async function loadOverridesFromServer(force = false) {
+  // Single-flight + 60s in-memory cache: navigating between pages doesn't refetch plot data every time.
+  if (!force && cachedPromise && Date.now() - cachedAt < 60_000) return cachedPromise;
+  cachedAt = Date.now();
+  cachedPromise = (async () => {
+    try {
+      const res = await fetch('/api/plots');
+      if (!res.ok) return;
+      const { plots } = await res.json();
+      if (Array.isArray(plots)) applyOverrides(plots);
+    } catch { /* offline/static fallback: bundled plots.json already loaded */ }
+  })();
+  return cachedPromise;
 }

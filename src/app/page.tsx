@@ -142,7 +142,7 @@ export default function Home() {
   return (
     <main className="relative h-[100dvh] overflow-hidden bg-ivory">
       <MasterplanViewer
-        onSelectPlot={() => { setChromeMin(true); /* first tap/click: zoom + info panel + PiP */ }}
+        onSelectPlot={(id) => { setChromeMin(true); const p = PLOT_BY_STR_ID.get(id); if (p) router.prefetch(`/plot/${p.plotNumber}`); /* first tap/click: zoom + info panel + PiP */ }}
         onPlotOpenPhotos={(id) => { const p = PLOT_BY_STR_ID.get(id); if (p) router.push(`/plot/${p.plotNumber}`); }}
         onSelectAmenity={(id) => { setChromeMin(true); setTimeout(() => router.push(`/amenity/${id}`), 480); }} />
       {/* header slides away on map interaction / short landscape screens; mini pill brings it back */}
@@ -200,7 +200,7 @@ export default function Home() {
         const pipImg = imagesForPlot(plot).all[0];
         return (
           <div className="absolute bottom-[calc(52dvh+24px)] left-4 z-30 w-[164px] landscape:bottom-[calc(env(safe-area-inset-bottom)+84px)] sm:w-[200px] [@media(orientation:landscape)_and_(max-height:520px)]:w-[148px] [@media(orientation:landscape)_and_(max-height:520px)]:bottom-[calc(env(safe-area-inset-bottom)+64px)]" style={{ animation: 'fade-in 220ms ease' }}>
-            <button onClick={() => router.push(`/plot/${plot.plotNumber}`)} aria-label={`View Plot ${plot.plotNumber} details`} className="block w-full overflow-hidden rounded border border-hairline bg-ivory text-left shadow-sheet">
+            <button onClick={() => router.push(`/plot/${plot.plotNumber}`)} onPointerEnter={() => router.prefetch(`/plot/${plot.plotNumber}`)} onFocus={() => router.prefetch(`/plot/${plot.plotNumber}`)} aria-label={`View Plot ${plot.plotNumber} details`} className="block w-full overflow-hidden rounded border border-hairline bg-ivory text-left shadow-sheet">
               {pipImg && <img src={pipImg.variants['828']} alt="" className="aspect-[4/3] w-full object-cover [@media(orientation:landscape)_and_(max-height:520px)]:aspect-[16/9]" />}
               <span className="block px-3 py-2">
                 <span className="font-display text-[20px] leading-none">Plot {plot.plotNumber}</span>

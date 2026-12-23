@@ -1,6 +1,9 @@
 import React from 'react';
 import { X } from 'lucide-react';
 
+export function Spinner({ className = 'h-4 w-4' }: { className?: string }) {
+  return <span role="status" aria-label="Loading" className={`inline-block shrink-0 animate-spin rounded-full border-2 border-hairline border-t-charcoal ${className}`} />;
+}
 export function WhatsAppBadge({ className = 'h-7 w-7' }: { className?: string }) {
   return (
     <span className={`grid shrink-0 place-items-center overflow-hidden rounded-full bg-white ${className}`} aria-hidden>

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Lock, LogOut, RotateCcw, Save, Check } from 'lucide-react';
 import { PLOTS, STATUS_LABEL, areaLabel } from '@/config/project';
 import { applyOverrides } from '@/lib/applyOverrides';
-import { PrimaryButton, SecondaryButton, TextButton, labelCls } from '@/components/ui/ui';
+import { PrimaryButton, SecondaryButton, TextButton, labelCls, Spinner } from '@/components/ui/ui';
 
 type Role = 'admin' | 'executive' | null;
 const inputCls = 'mt-1 min-h-12 w-full rounded border border-hairline bg-transparent px-3';
@@ -36,12 +36,16 @@ export default function AdminPage() {
     fetch('/api/plots', { cache: 'no-store' }).then(r => r.json()).then(j => { if (Array.isArray(j.plots)) { applyOverrides(j.plots); setVersion(v => v + 1); } }).catch(() => {});
   }, []);
 
+  const [busy, setBusy] = useState(false);
   const login = async (e: React.FormEvent) => {
-    e.preventDefault(); setLoginError('');
-    const res = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username, password }) });
-    const j = await res.json().catch(() => ({}));
-    if (!res.ok) { setLoginError(j.error || 'Login failed'); return; }
-    setRole(j.role); setPassword('');
+    e.preventDefault(); if (busy) return; setBusy(true); setLoginError('');
+    try {
+      const res = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username, password }) });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok) { setLoginError(j.error || 'Login failed'); return; }
+      setRole(j.role); setPassword('');
+    } catch { setLoginError('Could not reach the server. Please retry.'); }
+    finally { setBusy(false); }
   };
   const logout = async () => { await fetch('/api/auth/login', { method: 'DELETE' }); setRole(null); };
 
@@ -53,6 +57,7 @@ export default function AdminPage() {
   const toggle = (id: string) => setSelected(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
 
   const save = async () => {
+    if (busy) return;
     if (!selected.size) { setMsg('Select at least one plot first.'); return; }
     const base: Record<string, unknown> = {};
     if (fStatus) base.status = fStatus;
@@ -66,12 +71,16 @@ export default function AdminPage() {
     if (fSurname) base.ownerSurname = fSurname;
     if (!Object.keys(base).length) { setMsg('Fill at least one field to change.'); return; }
     const updates = [...selected].map(id => ({ id, ...base }));
-    const res = await fetch('/api/admin/plots', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ updates }) });
-    const j = await res.json().catch(() => ({}));
-    if (!res.ok) { setMsg(j.error || 'Save failed'); return; }
-    if (Array.isArray(j.plots)) applyOverrides(j.plots);
-    setVersion(v => v + 1);
-    setMsg(`Saved ${updates.length} plot${updates.length > 1 ? 's' : ''} — live page updated.`);
+    setBusy(true);
+    try {
+      const res = await fetch('/api/admin/plots', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ updates }) });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok) { setMsg(j.error || 'Save failed'); return; }
+      if (Array.isArray(j.plots)) applyOverrides(j.plots);
+      setVersion(v => v + 1);
+      setMsg(`Saved ${updates.length} plot${updates.length > 1 ? 's' : ''} — live page updated.`);
+    } catch { setMsg('Could not reach the server. Please retry.'); }
+    finally { setBusy(false); }
   };
 
   const reset = async () => {
@@ -92,7 +101,7 @@ export default function AdminPage() {
         <div><label className={labelCls} htmlFor="adm-user">USERNAME</label><input id="adm-user" value={username} onChange={e => setUsername(e.target.value)} autoComplete="username" className={inputCls} placeholder="admin / executive" /></div>
         <div><label className={labelCls} htmlFor="adm-pass">PASSWORD</label><input id="adm-pass" type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete="current-password" className={inputCls} /></div>
         {loginError && <p role="alert" className="text-[14px] text-[#8B3A2A]">{loginError}</p>}
-        <PrimaryButton><Lock size={16} strokeWidth={1.5} className="mr-2" /> Login</PrimaryButton>
+        <PrimaryButton disabled={busy || !username || !password}>{busy ? <><Spinner className="mr-2 h-4 w-4 border-white/40 border-t-white" /> Logging in…</> : <><Lock size={16} strokeWidth={1.5} className="mr-2" /> Login</>}</PrimaryButton>
       </form>
       <p className="mt-4 text-[12px] leading-relaxed text-muted">Demo passwords until env vars are set: <code>admin123</code> / <code>executive123</code>. Before production set <code>ADMIN_PASSWORD</code>, <code>EXECUTIVE_PASSWORD</code> and <code>ADMIN_SECRET</code> in the server environment.</p>
       <Link href="/" className="mt-6 text-[14px] underline underline-offset-4">← Back to masterplan</Link>
@@ -153,7 +162,7 @@ export default function AdminPage() {
             <div><label className={labelCls} htmlFor="e-price">PRICE (₹, 0 = hide)</label><input id="e-price" inputMode="numeric" value={fPrice} onChange={e => setFPrice(e.target.value)} placeholder="— keep —" className={inputCls} /></div>
             <div><label className={labelCls} htmlFor="e-surname">BOOKED OWNER SURNAME (for neighbours)</label><input id="e-surname" value={fSurname} onChange={e => setFSurname(e.target.value)} placeholder="— keep —" className={inputCls} /></div>
           </div>
-          <PrimaryButton onClick={save} className="mt-4"><Save size={16} strokeWidth={1.5} className="mr-2" /> Save {selected.size ? `to ${selected.size} plot${selected.size > 1 ? 's' : ''}` : ''}</PrimaryButton>
+          <PrimaryButton onClick={save} disabled={busy || !selected.size} className="mt-4">{busy ? <><Spinner className="mr-2 h-4 w-4 border-white/40 border-t-white" /> Saving…</> : <><Save size={16} strokeWidth={1.5} className="mr-2" /> Save {selected.size ? `to ${selected.size} plot${selected.size > 1 ? 's' : ''}` : ''}</>}</PrimaryButton>
           <p className="mt-3 flex items-start gap-1.5 text-[12px] leading-relaxed text-muted"><Check size={13} className="mt-0.5 shrink-0" /> Saved changes apply to the live masterplan, panels and plot pages on this server. For permanent multi-device storage configure persistent server storage (<code>PLOT_DATA_FILE</code>) before production.</p>
         </section>
       </div>

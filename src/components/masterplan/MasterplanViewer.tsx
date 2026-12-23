@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { MANIFEST, PLOTS, PLOT_BY_ID, HIGHLIGHT, AMENITIES, AMENITY_BY_ID, formatAreaDual } from '@/config/project';
 import { useStore } from '@/store/experience';
+import { Spinner } from '@/components/ui/ui';
 
 const W: number = MANIFEST.hero.width, H: number = MANIFEST.hero.height;
 type Tf = { x: number; y: number; s: number; rot: number };
@@ -33,6 +34,12 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity, onPlot
   const prevActive = useRef<string | null>(null);
 
   const [scaleUi, setScaleUi] = useState(0.1);
+  const scaleUiRef = useRef(0.1);
+  // Throttle scaleUi state updates during wheel/pinch/animation frames: the chip counter-scale
+  // only needs ~5% steps, so the viewer doesn't re-render ~150 overlay layers on every frame.
+  const setScaleUiThrottled = useCallback((s: number, force = false) => {
+    if (force || Math.abs(s - scaleUiRef.current) / (scaleUiRef.current || s) > 0.05) { scaleUiRef.current = s; setScaleUi(s); }
+  }, []);
   const [ready, setReady] = useState(false);
   const [prevId, setPrevId] = useState<string | null>(null);
 
@@ -106,7 +113,7 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity, onPlot
       const k = reduced ? 1 : clamp((now - start) / ms, 0, 1);
       const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
       tf.current = { x: from.x + (target.x - from.x) * e, y: from.y + (target.y - from.y) * e, s: from.s * Math.pow(target.s / from.s, e), rot: target.rot };
-      apply(); setScaleUi(tf.current.s);
+      apply(); setScaleUiThrottled(tf.current.s, k >= 1);
       if (k < 1) anim.current = requestAnimationFrame(step);
     };
     anim.current = requestAnimationFrame(step);
@@ -185,6 +192,15 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity, onPlot
     };
     if ('requestIdleCallback' in window) (window as any).requestIdleCallback(loadMap, { timeout: 1200 });
     else setTimeout(loadMap, 800);
+    // Prefetch recommended cutouts on idle (bounded, sequential) so hover/selection has no decode flash.
+    const prefetchCutouts = async () => {
+      for (const p of PLOTS.filter(x => x.recommended)) {
+        if (cancelled) return;
+        try { const im = new Image(); im.src = p.enhancedAsset; await im.decode?.(); } catch { /* ignore */ }
+      }
+    };
+    if ('requestIdleCallback' in window) (window as any).requestIdleCallback(() => { void prefetchCutouts(); }, { timeout: 4000 });
+    else setTimeout(() => { void prefetchCutouts(); }, 2500);
     // Deep link: ?plot=plot-024 (restore saved camera if returning from a plot page)
     const q = new URLSearchParams(location.search).get('plot');
     if (q && PLOT_BY_ID.has(Number(q.replace('plot-', '')))) setTimeout(() => selectPlot(q, { focus: !restoredTf, navigate: false }), 50);
@@ -243,7 +259,7 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity, onPlot
       const s = clamp(g.pinchScale * dist / g.pinchDist, fitS.current, fitS.current * 14);
       const [rx, ry] = rotPt(g.pinchImg.x, g.pinchImg.y, tf.current.rot);
       tf.current = clampTf({ ...tf.current, s, x: (a.x + b.x) / 2 - rx * s, y: (a.y + b.y) / 2 - ry * s }, box.width, box.height);
-      apply(); setScaleUi(s); return;
+      apply(); setScaleUiThrottled(s); return;
     }
     if (!g.startTf) return;
     const dx = e.clientX - g.lastX, dy = e.clientY - g.lastY;
@@ -264,7 +280,7 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity, onPlot
     if (g.timer) { clearTimeout(g.timer); g.timer = null; }
     if (g.mode === 'pinch') { if (pointers.current.size === 0) { g.mode = 'idle'; window.dispatchEvent(new Event('plotsell-interact')); } return; }
     if (g.mode === 'explore') { g.mode = 'idle'; return; } // keep last highlighted; require a further tap to open
-    if (g.mode === 'pan') { g.mode = 'idle'; setScaleUi(tf.current.s); saveTf(); window.dispatchEvent(new Event('plotsell-interact')); return; }
+    if (g.mode === 'pan') { g.mode = 'idle'; setScaleUiThrottled(tf.current.s, true); saveTf(); window.dispatchEvent(new Event('plotsell-interact')); return; }
     // Tap / click (minimal movement): first tap selects (zoom + info panel);
     // tapping the already-selected plot again opens its photos page.
     const hit = hitTest(e.clientX, e.clientY);
@@ -276,7 +292,7 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity, onPlot
       else if (hit === selectedId && hit.startsWith('plot-')) onPlotOpenPhotos?.(hit); // second tap -> photos
       else selectPlot(hit); // first tap -> zoom + panel
     }
-    g.mode = 'idle'; setScaleUi(tf.current.s);
+    g.mode = 'idle'; setScaleUiThrottled(tf.current.s, true);
   };
 
   const onWheel = (e: React.WheelEvent) => {
@@ -286,7 +302,7 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity, onPlot
     const t = tf.current;
     const s = clamp(t.s * Math.exp(-e.deltaY * 0.0015), fitS.current, fitS.current * 14);
     const [rx, ry] = rotPt(img.x, img.y, t.rot);
-    tf.current = clampTf({ ...t, s, x: lx - rx * s, y: ly - ry * s }, box.width, box.height); apply(); setScaleUi(tf.current.s); saveTf(); window.dispatchEvent(new Event('plotsell-interact'));
+    tf.current = clampTf({ ...t, s, x: lx - rx * s, y: ly - ry * s }, box.width, box.height); apply(); setScaleUiThrottled(tf.current.s); saveTf(); window.dispatchEvent(new Event('plotsell-interact'));
   };
 
   const resetView = () => {
@@ -319,8 +335,8 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity, onPlot
       {/* one shared transformed stage: every layer lives in image coordinates */}
       <div ref={stageRef} className="absolute left-0 top-0 origin-top-left will-change-transform" style={{ width: W, height: H }}>
         <div className="absolute inset-0" style={{ filter: `brightness(${dim})`, transition: `filter ${HIGHLIGHT.dimTransitionMs}ms ease` }}>
-          <img src={MANIFEST.hero.srcset[MANIFEST.hero.srcset.length - 1].url} srcSet={heroSrcset} sizes="(max-width:768px) 1400px, 2208px"
-            alt="Masterplan of the plotted development" className="h-full w-full" fetchPriority="high" draggable={false}
+          <img src={MANIFEST.hero.srcset[MANIFEST.hero.srcset.length - 1].url} srcSet={heroSrcset} sizes="(max-width:768px) 1200px, 2208px"
+            alt="Masterplan of the plotted development" className="h-full w-full" fetchPriority="high" loading="eager" decoding="async" draggable={false}
             style={MANIFEST.hero.placeholder ? { backgroundImage: `url(${MANIFEST.hero.placeholder})`, backgroundSize: 'cover' } : undefined} />
         </div>
         {/* Only three plot types: Recommended (glow layers below), Available (normal), Booked (grey + red stripes).
@@ -420,7 +436,7 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity, onPlot
       <button type="button" onClick={resetView} className="absolute bottom-[calc(env(safe-area-inset-bottom)+88px)] right-4 z-20 flex h-11 items-center gap-1.5 rounded border border-hairline bg-ivory/95 px-3 text-[13px] font-medium [@media(orientation:landscape)_and_(max-height:520px)]:bottom-[calc(env(safe-area-inset-bottom)+64px)] landscape:bottom-[calc(env(safe-area-inset-bottom)+12px)]" aria-label="Reset view">
         Reset view
       </button>
-      {!ready && <div className="absolute inset-0 grid place-items-center text-sm text-muted">Loading masterplan…</div>}
+      {!ready && <div className="absolute inset-0 grid place-items-center text-sm text-muted"><span className="flex items-center gap-2"><Spinner /> Loading masterplan…</span></div>}
     </div>
   );
 }

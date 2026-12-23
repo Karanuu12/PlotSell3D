@@ -60,6 +60,7 @@ export function PlotListSheet() {
 }
 
 export function FiltersSheet() {
+  const router = useRouter();
   const { filterIds, setFilterIds, setRecommended, recommendedIds } = useStore.getState();
   const [q, setQ] = useState(''); const [statuses, setStatuses] = useState<string[]>([]);
   const [corner, setCorner] = useState<boolean | null>(null); const [featuredOnly, setFeaturedOnly] = useState(false);
@@ -79,7 +80,7 @@ export function FiltersSheet() {
   const exact = exactPlotNumber(q);
   const suggestions = q.trim() && !exact ? searchPlots(q, 6) : [];
   return <Sheet title="Search & filters" onClose={close}>
-    <form onSubmit={(e) => { e.preventDefault(); if (exact) { close(); window.location.href = `/plot/${exact.plotNumber}`; } }}>
+    <form onSubmit={(e) => { e.preventDefault(); if (exact) { close(); router.push(`/plot/${exact.plotNumber}`); } }}>
       <label className={labelCls} htmlFor="f-num">SEARCH PLOTS</label>
       <input id="f-num" value={q} onChange={e => setQ(e.target.value)} placeholder="e.g. 24, east facing, available…" className="mt-2 min-h-12 w-full rounded border border-hairline bg-transparent px-3" />
     </form>
@@ -230,11 +231,12 @@ export function InfoSheet() {
 }
 
 export function MenuSheet({ openGallery }: { openGallery: () => void }) {
+  const router = useRouter();
   const setSheet = useStore(s => s.setSheet);
   const items: [string, () => void][] = [
     ['Masterplan', close], ['Find my ideal plot', () => setSheet('finder')], ['All plots', () => setSheet('plots')],
     ['Site gallery', () => { close(); openGallery(); }], ['Shortlisted plots', () => setSheet('shortlist')],
-    ['Compare plots', () => setSheet('compare')], ['Project information', () => setSheet('info')], ['Contact / site visit', () => setSheet('enquiry')], ['Admin / Executive panel', () => { window.location.href = '/admin'; }],
+    ['Compare plots', () => setSheet('compare')], ['Project information', () => setSheet('info')], ['Contact / site visit', () => setSheet('enquiry')], ['Admin / Executive panel', () => { close(); router.push('/admin'); }],
   ];
   return <Sheet title={PROJECT.builderName} onClose={close}>
     {items.map(([label, fn]) => <button key={label} onClick={fn} className="flex min-h-12 w-full items-center justify-between border-b border-hairline text-left text-[16px]">{label}<ChevronRight size={17} strokeWidth={1.5} className="text-muted" /></button>)}

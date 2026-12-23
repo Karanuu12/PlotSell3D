@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { GalleryImage } from '@/lib/share';
 
@@ -10,7 +10,16 @@ export default function ZoomGallery({ images, labelPrefix }: { images: GalleryIm
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const drag = useRef<{ x: number; y: number; px: number; py: number } | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [loaded, setLoaded] = useState<Set<string>>(new Set());
   const g = images[idx];
+  // Preload the next image so swiping feels instant.
+  useEffect(() => {
+    const next = images[idx + 1];
+    if (!next) return;
+    const im = new Image();
+    im.src = next.variants['1400'] || next.variants['828'];
+    im.decode?.().catch(() => {});
+  }, [idx, images]);
   const go = (i: number) => { setIdx(Math.max(0, Math.min(images.length - 1, i))); setZoom(false); setPan({ x: 0, y: 0 }); };
   const onScroll = () => { const el = scrollRef.current; if (!el || zoom) return; const i = Math.round(el.scrollLeft / el.clientWidth); if (i !== idx) { setIdx(i); setZoom(false); setPan({ x: 0, y: 0 }); } };
   if (!images.length || !g) return <div className="grid h-full place-items-center bg-ivory-2 text-sm text-muted">Images to be added</div>;
@@ -25,9 +34,10 @@ export default function ZoomGallery({ images, labelPrefix }: { images: GalleryIm
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={im.variants['1400'] || im.variants['828']} srcSet={Object.entries(im.variants).map(([w, u]) => `${u} ${w}w`).join(', ')} sizes="100vw"
               alt={`${labelPrefix ? labelPrefix(im, i) + ' — ' : ''}${im.title}${im.caption ? `. ${im.caption}` : ''}`}
-              className="h-full w-full object-cover transition-transform duration-300"
-              style={i === idx && zoom ? { transform: `translate(${pan.x}px,${pan.y}px) scale(2.2)`, transformOrigin: origin } : undefined}
-              loading={i <= 1 ? 'eager' : 'lazy'} draggable={false}
+              className="h-full w-full bg-ivory-2 object-cover transition-[transform,opacity] duration-300"
+              style={{ opacity: loaded.has(im.imageId) ? 1 : 0, ...(i === idx && zoom ? { transform: `translate(${pan.x}px,${pan.y}px) scale(2.2)`, transformOrigin: origin } : {}) }}
+              loading={i <= 1 ? 'eager' : 'lazy'} decoding="async" draggable={false}
+              onLoad={() => setLoaded(prev => { const n = new Set(prev); n.add(im.imageId); return n; })}
               onClick={(e) => {
                 if (i !== idx) return;
                 if (zoom) { setZoom(false); setPan({ x: 0, y: 0 }); }
