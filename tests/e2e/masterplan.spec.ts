@@ -100,6 +100,24 @@ test('admin login + bulk edit saves and resets', async ({ page }) => {
   await expect(page.getByText('Demo data restored')).toBeVisible();
 });
 
+test('header minimizes only in short landscape after map touch', async ({ page }) => {
+  test.skip(page.viewportSize()!.width > 900, 'touch devices only');
+  const shortLandscape = page.viewportSize()!.width > page.viewportSize()!.height && page.viewportSize()!.height <= 520;
+  await expect(page.getByRole('link', { name: 'WhatsApp enquiry' }).first()).toBeVisible();
+  const p = await pointFor(page, 'plot-052');
+  await page.touchscreen.tap(p.x, p.y);
+  await page.waitForTimeout(900);
+  if (shortLandscape) {
+    // header gone, mini pill (WhatsApp + Maps) shown, filter chips vanished
+    await expect(page.getByRole('button', { name: 'Recommended', exact: true })).toBeHidden();
+    await page.screenshot({ path: 'test-results/landscape-minimized.png' });
+    await page.getByRole('button', { name: 'Show header' }).click();
+    await expect(page.getByRole('button', { name: 'Recommended', exact: true })).toBeVisible();
+  } else {
+    await expect(page.getByRole('link', { name: 'WhatsApp enquiry' }).first()).toBeVisible();
+  }
+});
+
 test('fullscreen button toggles full screen', async ({ page }) => {
   const btn = page.getByRole('button', { name: 'Enter full screen' });
   await expect(btn).toBeVisible();

@@ -278,9 +278,9 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity, onPlot
     const g: any = gesture.current;
     pointers.current.delete(e.pointerId);
     if (g.timer) { clearTimeout(g.timer); g.timer = null; }
-    if (g.mode === 'pinch') { if (pointers.current.size === 0) { g.mode = 'idle';  } return; }
+    if (g.mode === 'pinch') { if (pointers.current.size === 0) { g.mode = 'idle'; window.dispatchEvent(new Event('plotsell-interact')); } return; }
     if (g.mode === 'explore') { g.mode = 'idle'; return; } // keep last highlighted; require a further tap to open
-    if (g.mode === 'pan') { g.mode = 'idle'; setScaleUiThrottled(tf.current.s, true); saveTf();  return; }
+    if (g.mode === 'pan') { g.mode = 'idle'; setScaleUiThrottled(tf.current.s, true); saveTf(); window.dispatchEvent(new Event('plotsell-interact')); return; }
     // Tap / click (minimal movement): first tap selects (zoom + info panel);
     // tapping the already-selected plot again opens its photos page.
     const hit = hitTest(e.clientX, e.clientY);
@@ -293,6 +293,7 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity, onPlot
       else selectPlot(hit); // first tap -> zoom + panel
     }
     g.mode = 'idle'; setScaleUiThrottled(tf.current.s, true);
+    window.dispatchEvent(new Event('plotsell-interact'));
   };
 
   const onWheel = (e: React.WheelEvent) => {
@@ -302,7 +303,7 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity, onPlot
     const t = tf.current;
     const s = clamp(t.s * Math.exp(-e.deltaY * 0.0015), fitS.current, fitS.current * 14);
     const [rx, ry] = rotPt(img.x, img.y, t.rot);
-    tf.current = clampTf({ ...t, s, x: lx - rx * s, y: ly - ry * s }, box.width, box.height); apply(); setScaleUiThrottled(tf.current.s); saveTf(); 
+    tf.current = clampTf({ ...t, s, x: lx - rx * s, y: ly - ry * s }, box.width, box.height); apply(); setScaleUiThrottled(tf.current.s); saveTf(); window.dispatchEvent(new Event('plotsell-interact'));
   };
 
   const resetView = () => {

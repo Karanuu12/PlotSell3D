@@ -35,6 +35,16 @@ export default function Home() {
   const recommendedIds = useStore(s => s.recommendedIds);
   const filterIds = useStore(s => s.filterIds);
   const [peek, setPeek] = useState<Peek>('peek');
+  // Header minimizes ONLY in short landscape (mobile/tablet landscape) after the map is touched.
+  const [chromeMin, setChromeMin] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(orientation: landscape) and (max-height: 520px)');
+    const onChange = () => { if (!mq.matches) setChromeMin(false); };
+    const onInteract = () => { if (mq.matches) setChromeMin(true); };
+    mq.addEventListener('change', onChange);
+    window.addEventListener('plotsell-interact', onInteract);
+    return () => { mq.removeEventListener('change', onChange); window.removeEventListener('plotsell-interact', onInteract); };
+  }, []);
 
   const plot = selectedId ? PLOT_BY_STR_ID.get(selectedId) : null;
   const rec = useMemo(() => plot ? recommendedIds.find(r => r.id === plot.id) : null, [plot, recommendedIds]);
@@ -137,8 +147,16 @@ export default function Home() {
         onSelectPlot={(id) => { const p = PLOT_BY_STR_ID.get(id); if (p) router.prefetch(`/plot/${p.plotNumber}`); /* first tap/click: zoom + info panel + PiP */ }}
         onPlotOpenPhotos={(id) => { const p = PLOT_BY_STR_ID.get(id); if (p) router.push(`/plot/${p.plotNumber}`); }}
         onSelectAmenity={(id) => { setTimeout(() => router.push(`/amenity/${id}`), 480); }} />
-      {/* Static header: always visible with logo, Call, WhatsApp and Location */}
-      <header className="absolute inset-x-0 top-0 z-30 border-b border-hairline bg-ivory" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+      {/* Minimized widget (short landscape + map touched): only WhatsApp + Google Maps, top-left. Tap widget to restore header. */}
+      {chromeMin && (
+        <div role="button" tabIndex={0} aria-label="Show header" onClick={() => setChromeMin(false)} onKeyDown={(e) => { if (e.key === 'Enter') setChromeMin(false); }}
+          className="absolute left-3 top-[calc(env(safe-area-inset-top)+10px)] z-30 flex items-center gap-1 rounded-full border border-hairline bg-ivory/95 p-1 shadow-sm" style={{ animation: 'fade-in 200ms ease' }}>
+          <a href={`https://wa.me/${BUILDER.whatsappNumber}?text=${encodeURIComponent(`Hello, I am interested in ${BUILDER.project.nameShort}. Please share details.`)}`} target="_blank" rel="noreferrer" aria-label="WhatsApp enquiry" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1FA855]"><WhatsAppBadge className="h-6 w-6" /></a>
+          <a href={BUILDER.mapsQuery} target="_blank" rel="noreferrer" aria-label="Project location on Google Maps" className="flex h-10 w-10 items-center justify-center rounded-full border border-hairline bg-ivory"><img src="/google-maps-pin.png" alt="" className="h-6 w-6 object-contain" /></a>
+        </div>
+      )}
+      {/* Header: static everywhere; slides away only when minimized in short landscape after map touch */}
+      <header className="absolute inset-x-0 top-0 z-30 border-b border-hairline bg-ivory transition-transform duration-300" style={{ paddingTop: 'env(safe-area-inset-top)', transform: chromeMin ? 'translateY(-105%)' : 'translateY(0)', pointerEvents: chromeMin ? 'none' : 'auto' }}>
         <div className="flex items-center justify-between gap-2 px-3 py-2 sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -157,7 +175,7 @@ export default function Home() {
         </div>
       </header>
       {/* filter chips + legend */}
-      <div className={`absolute left-4 top-[calc(env(safe-area-inset-top)+86px)] z-20 flex flex-col items-start gap-1.5 sm:top-[calc(env(safe-area-inset-top)+104px)] [@media(orientation:landscape)_and_(max-height:520px)]:top-auto [@media(orientation:landscape)_and_(max-height:520px)]:bottom-[calc(env(safe-area-inset-bottom)+12px)]`} role="group" aria-label="Plot filters">
+      <div className={`absolute left-4 top-[calc(env(safe-area-inset-top)+86px)] z-20 flex flex-col items-start gap-1.5 sm:top-[calc(env(safe-area-inset-top)+104px)] [@media(orientation:landscape)_and_(max-height:520px)]:top-auto [@media(orientation:landscape)_and_(max-height:520px)]:bottom-[calc(env(safe-area-inset-bottom)+12px)] ${chromeMin ? 'hidden' : ''}`} role="group" aria-label="Plot filters">
         <div className="flex gap-1.5">
           <button onClick={() => { useStore.getState().setFilterIds(null); useStore.getState().setRecOnly(false); }} aria-pressed={!filterIds && !recOnly} className={`min-h-11 rounded border px-3 text-[13px] font-medium ${!filterIds && !recOnly ? 'border-charcoal bg-charcoal text-ivory' : 'border-hairline bg-ivory/95'}`}>All</button>
           <button onClick={() => { useStore.getState().setFilterIds(PLOTS.filter(p => p.status === 'available').map(p => p.id)); useStore.getState().setRecOnly(false); }} aria-pressed={!!filterIds && !recOnly} className={`min-h-11 rounded border px-3 text-[13px] font-medium ${filterIds && !recOnly ? 'border-charcoal bg-charcoal text-ivory' : 'border-hairline bg-ivory/95'}`}>Available</button>
@@ -171,7 +189,7 @@ export default function Home() {
         </p>
         {IS_DEMO_DATA && <p className="rounded bg-ivory/85 px-2 py-1 text-[11px] text-muted [@media(orientation:landscape)_and_(max-height:520px)]:hidden">Sample availability</p>}
       </div>
-      <button onClick={() => setSheet('filters')} className="absolute bottom-[calc(env(safe-area-inset-bottom)+20px)] left-4 z-20 flex h-12 items-center gap-2 rounded border border-hairline bg-ivory/95 px-4 text-[14px] font-medium shadow-sm [@media(orientation:landscape)_and_(max-height:520px)]:hidden" aria-label="Search and filter plots">
+      <button onClick={() => setSheet('filters')} className={`absolute bottom-[calc(env(safe-area-inset-bottom)+20px)] left-4 z-20 flex h-12 items-center gap-2 rounded border border-hairline bg-ivory/95 px-4 text-[14px] font-medium shadow-sm [@media(orientation:landscape)_and_(max-height:520px)]:hidden ${chromeMin ? 'hidden' : ''}`} aria-label="Search and filter plots">
         <Search size={18} strokeWidth={1.5} /> Search / Filter{filterIds ? ` · ${filterIds.length}` : ''}
       </button>
       {shortlist.length > 0 && <button onClick={() => setSheet('shortlist')} className="absolute bottom-[calc(env(safe-area-inset-bottom)+20px)] left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2 rounded border border-hairline bg-ivory/95 px-3 py-2 text-[13px] font-medium sm:flex"><Heart size={16} strokeWidth={1.5} /> Shortlist ({shortlist.length})</button>}
