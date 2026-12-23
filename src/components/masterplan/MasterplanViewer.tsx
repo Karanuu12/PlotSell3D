@@ -118,9 +118,9 @@ export default function MasterplanViewer({ onSelectPlot, onSelectAmenity, onPlot
     const padScale = 2.4;
     // Selection zoom is capped at +60% beyond the full-screen fit.
     const sTarget = clamp(Math.min(cw / (bounds.width * padScale), ch / (bounds.height * padScale)), fitS.current, fitS.current * 1.6);
-    // Centre the plot in the visible map area: above the bottom sheet (portrait) or right of the left panel (landscape).
+    // Centre the plot in the visible map area: above the bottom sheet (portrait) or left of the right panel (landscape).
     const portrait = ch > cw;
-    const tx = portrait ? cw / 2 : cw * 0.675;
+    const tx = portrait ? cw / 2 : cw * 0.325; // centre of the visible map area left of the right panel
     const ty = portrait ? ch * 0.28 : ch / 2;
     animateTo({ x: tx - rx * sTarget, y: ty - ry * sTarget, s: sTarget, rot }, 550);
   }, [animateTo]);

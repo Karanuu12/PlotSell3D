@@ -152,7 +152,7 @@ export default function Home() {
         </div>
       </header>
       {/* filter chips + legend */}
-      <div className={`absolute left-4 top-[calc(env(safe-area-inset-top)+86px)] z-20 flex flex-col items-start gap-1.5 sm:top-[calc(env(safe-area-inset-top)+104px)] [@media(orientation:landscape)_and_(max-height:520px)]:top-auto [@media(orientation:landscape)_and_(max-height:520px)]:bottom-[calc(env(safe-area-inset-bottom)+12px)] ${plot ? 'landscape:hidden' : ''}`} role="group" aria-label="Plot filters">
+      <div className={`absolute left-4 top-[calc(env(safe-area-inset-top)+86px)] z-20 flex flex-col items-start gap-1.5 sm:top-[calc(env(safe-area-inset-top)+104px)] [@media(orientation:landscape)_and_(max-height:520px)]:top-auto [@media(orientation:landscape)_and_(max-height:520px)]:bottom-[calc(env(safe-area-inset-bottom)+12px)]`} role="group" aria-label="Plot filters">
         <div className="flex gap-1.5">
           <button onClick={() => { useStore.getState().setFilterIds(null); useStore.getState().setRecOnly(false); }} aria-pressed={!filterIds && !recOnly} className={`min-h-11 rounded border px-3 text-[13px] font-medium ${!filterIds && !recOnly ? 'border-charcoal bg-charcoal text-ivory' : 'border-hairline bg-ivory/95'}`}>All</button>
           <button onClick={() => { useStore.getState().setFilterIds(PLOTS.filter(p => p.status === 'available').map(p => p.id)); useStore.getState().setRecOnly(false); }} aria-pressed={!!filterIds && !recOnly} className={`min-h-11 rounded border px-3 text-[13px] font-medium ${filterIds && !recOnly ? 'border-charcoal bg-charcoal text-ivory' : 'border-hairline bg-ivory/95'}`}>Available</button>
@@ -175,7 +175,7 @@ export default function Home() {
       {plot && sheet == null && (() => {
         const pipImg = imagesForPlot(plot).all[0];
         return (
-          <div className="absolute bottom-[calc(52dvh+24px)] left-4 z-30 w-[164px] landscape:bottom-[calc(env(safe-area-inset-bottom)+84px)] landscape:left-[calc(35%+16px)] sm:w-[200px] [@media(orientation:landscape)_and_(max-height:520px)]:w-[148px] [@media(orientation:landscape)_and_(max-height:520px)]:bottom-[calc(env(safe-area-inset-bottom)+64px)]" style={{ animation: 'fade-in 220ms ease' }}>
+          <div className="absolute bottom-[calc(52dvh+24px)] left-4 z-30 w-[164px] landscape:bottom-[calc(env(safe-area-inset-bottom)+84px)] sm:w-[200px] [@media(orientation:landscape)_and_(max-height:520px)]:w-[148px] [@media(orientation:landscape)_and_(max-height:520px)]:bottom-[calc(env(safe-area-inset-bottom)+64px)]" style={{ animation: 'fade-in 220ms ease' }}>
             <button onClick={() => router.push(`/plot/${plot.plotNumber}`)} aria-label={`View Plot ${plot.plotNumber} details`} className="block w-full overflow-hidden rounded border border-hairline bg-ivory text-left shadow-sheet">
               {pipImg && <img src={pipImg.variants['828']} alt="" className="aspect-[4/3] w-full object-cover [@media(orientation:landscape)_and_(max-height:520px)]:aspect-[16/9]" />}
               <span className="block px-3 py-2">
@@ -195,7 +195,7 @@ export default function Home() {
           <button onClick={cyclePeek} aria-label="Expand plot details" className="flex w-full justify-center pb-1 pt-2"><span className="h-1 w-10 rounded bg-hairline" /></button>
           <div className="h-[calc(100%-20px)] overflow-y-auto px-5 pb-[calc(env(safe-area-inset-bottom)+16px)]">{detailBody}</div>
         </section>
-        <aside aria-label={`Plot ${plot.plotNumber} details`} className="absolute bottom-0 left-0 top-0 z-20 hidden w-[35%] max-w-[420px] overflow-y-auto border-r border-hairline bg-ivory px-6 py-6 landscape:block">
+        <aside aria-label={`Plot ${plot.plotNumber} details`} className="absolute bottom-0 right-0 top-0 z-20 hidden w-[35%] max-w-[420px] overflow-y-auto border-l border-hairline bg-ivory px-6 py-6 landscape:block">
           {detailBody}
         </aside>
       </>}
