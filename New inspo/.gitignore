@@ -1,0 +1,12 @@
+# Secrets — never commit these
+.env
+.env.*
+!.env.example
+
+# Build output. A keyed build contains the Esri API key, so dist is produced
+# by the build step (Vercel build command: `node build.mjs`, output: `dist`)
+# rather than committed. Build locally without a key for an offline copy.
+dist/
+akkalkot-gramin.html
+
+node_modules/

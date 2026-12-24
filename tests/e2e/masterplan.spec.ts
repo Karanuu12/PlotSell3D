@@ -41,7 +41,7 @@ test('desktop hover highlights, click opens plot page', async ({ page, browserNa
 });
 
 test('recommended plots glow on initial load; Recommended chip strengthens it', async ({ page }) => {
-  await expect(page.locator('img[src*="plot-005"]').first()).toBeAttached();
+  await expect(page.getByLabel(/3D view of the plot layout/)).toBeVisible();
   // legend/sample note are hidden only on short landscape screens (decluttered layout)
   if (page.viewportSize()!.height > 520) await expect(page.getByText('Booked').first()).toBeVisible();
   await page.screenshot({ path: `test-results/default-${page.viewportSize()!.width}.png` });
@@ -53,6 +53,7 @@ test('recommended plots glow on initial load; Recommended chip strengthens it', 
 });
 
 test('amenity tap highlights then opens amenity page', async ({ page }) => {
+  await page.evaluate(() => (window as any).__plotsell3d.showAll()); // phones open zoomed in
   const p = await page.evaluate(() => (window as any).__plotsell3d.screenPointForAmenity('amenity-02'));
   const hit = await page.evaluate(([x, y]: number[]) => (window as any).__plotsell3d.hitAt(x, y), [p.x, p.y]);
   expect(hit).toBe('amenity-02');
@@ -72,6 +73,7 @@ test('plot page shows PDF area in sq ft and WhatsApp link', async ({ page }) => 
 
 test('mobile first tap selects (zoom+panel), second tap opens photos', async ({ page }) => {
   test.skip(page.viewportSize()!.width > 900, 'mobile only');
+  await page.evaluate(() => (window as any).__plotsell3d.showAll()); // phones open zoomed in
   const p = await pointFor(page, 'plot-052');
   await page.touchscreen.tap(p.x, p.y);
   const pip = page.getByRole('button', { name: /View Plot 52 details/ });

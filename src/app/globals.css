@@ -34,3 +34,6 @@ input, select, textarea { font-size: 16px; } /* prevent iOS focus zoom */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+.plot-side { position: absolute; z-index: 5; transform: translate(-50%,-50%); pointer-events: none; white-space: nowrap; border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 500; background: var(--color-ivory); box-shadow: 0 3px 12px rgba(0,0,0,.22); }
+.plot-side.front { background: var(--color-charcoal); color: var(--color-ivory); }
+.plot-side[hidden] { display: none; }

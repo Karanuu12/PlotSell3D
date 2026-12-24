@@ -3,17 +3,18 @@ import { useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import { Menu, Search, Heart, Share2, Images, X, Phone } from 'lucide-react';
-import MasterplanViewer from '@/components/masterplan/MasterplanViewer';
 import { BUILDER, IS_DEMO_DATA, PLOTS, PLOT_BY_STR_ID, PROJECT, STATUS_LABEL, areaLabel } from '@/config/project';
 import { useStore, hydrateLists } from '@/store/experience';
 import { whatsappLink, imagesForPlot } from '@/lib/share';
 import { sharePlot, pickPlot } from '@/components/plots/Sheets';
 import { IconButton, labelCls, WhatsAppBadge, WhatsAppLink } from '@/components/ui/ui';
 import FullscreenButton from '@/components/ui/FullscreenButton';
-import { sampleAmenitiesForPlot, sampleDimensionsForPlot } from '@/lib/sampleAmenities';
+import { sampleAmenitiesForPlot } from '@/lib/sampleAmenities';
+import { drawingDimensionsForPlot } from '@/lib/dimensions';
 import { neighboursOf } from '@/lib/neighbours';
 import { loadOverridesFromServer } from '@/lib/applyOverrides';
 
+const Masterplan3D = dynamic(() => import('@/components/masterplan3d/Masterplan3D'), { ssr: false, loading: () => <div className="absolute inset-0 grid place-items-center text-sm text-muted">Loading 3D layout…</div> });
 const PlotGallery = dynamic(() => import('@/components/gallery/PlotGallery'), { ssr: false });
 const MenuSheet = dynamic(() => import('@/components/plots/Sheets').then(m => m.MenuSheet), { ssr: false });
 const FiltersSheet = dynamic(() => import('@/components/plots/Sheets').then(m => m.FiltersSheet), { ssr: false });
@@ -92,7 +93,7 @@ export default function Home() {
       <WhatsAppLink href={wa ?? BUILDER.phoneHref}>Enquire on WhatsApp</WhatsAppLink>
     </div>
     <div className="mt-3" aria-label="Nearby highlights (sample)">
-      <p className={labelCls}>NEARBY HIGHLIGHTS</p>
+      <p className={labelCls}>NEARBY HIGHLIGHTS (SAMPLE)</p>
       <ul className="mt-1.5 flex flex-wrap gap-1.5">
         {sampleAmenitiesForPlot(plot.plotNumber).map((a, i) => (
           <li key={a.label} style={{ animation: `fade-slide .45s ease ${i * 90}ms both` }}
@@ -104,7 +105,7 @@ export default function Home() {
     </div>
     <dl className="mt-4 border-t border-hairline text-[15px]">
       {([
-        ['DIMENSIONS', plot.dimensions ?? sampleDimensionsForPlot(plot.plotNumber, plot.areaSqFt) ?? 'To be confirmed'],
+        ['DIMENSIONS', plot.dimensions ?? drawingDimensionsForPlot(plot.plotNumber) ?? 'To be confirmed'],
         ['FACING', plot.primaryFacing ?? 'To be confirmed'],
         ['ROAD WIDTH', plot.roadWidthFt ? `${plot.roadWidthFt} ft` : 'To be confirmed'],
         ['CORNER PLOT', plot.cornerPlot ? 'Yes' : 'No'],
@@ -143,7 +144,7 @@ export default function Home() {
 
   return (
     <main className="relative h-[100dvh] overflow-hidden bg-ivory">
-      <MasterplanViewer
+      <Masterplan3D
         onSelectPlot={(id) => { const p = PLOT_BY_STR_ID.get(id); if (p) router.prefetch(`/plot/${p.plotNumber}`); /* first tap/click: zoom + info panel + PiP */ }}
         onPlotOpenPhotos={(id) => { const p = PLOT_BY_STR_ID.get(id); if (p) router.push(`/plot/${p.plotNumber}`); }}
         onSelectAmenity={(id) => { setTimeout(() => router.push(`/amenity/${id}`), 480); }} />
@@ -175,7 +176,7 @@ export default function Home() {
         </div>
       </header>
       {/* filter chips + legend */}
-      <div className={`absolute left-4 top-[calc(env(safe-area-inset-top)+86px)] z-20 flex flex-col items-start gap-1.5 sm:top-[calc(env(safe-area-inset-top)+104px)] [@media(orientation:landscape)_and_(max-height:520px)]:top-auto [@media(orientation:landscape)_and_(max-height:520px)]:bottom-[calc(env(safe-area-inset-bottom)+12px)] ${chromeMin ? 'hidden' : ''}`} role="group" aria-label="Plot filters">
+      <div className={`absolute left-4 top-[calc(env(safe-area-inset-top)+86px)] z-20 flex flex-col items-start gap-1.5 sm:top-[calc(env(safe-area-inset-top)+104px)] [@media(orientation:landscape)_and_(max-height:520px)]:top-auto [@media(orientation:landscape)_and_(max-height:520px)]:bottom-[calc(env(safe-area-inset-bottom)+12px)] ${chromeMin ? 'hidden' : ''} ${plot ? 'max-sm:portrait:hidden' : ''}`} role="group" aria-label="Plot filters">
         <div className="flex gap-1.5">
           <button onClick={() => { useStore.getState().setFilterIds(null); useStore.getState().setRecOnly(false); }} aria-pressed={!filterIds && !recOnly} className={`min-h-11 rounded border px-3 text-[13px] font-medium ${!filterIds && !recOnly ? 'border-charcoal bg-charcoal text-ivory' : 'border-hairline bg-ivory/95'}`}>All</button>
           <button onClick={() => { useStore.getState().setFilterIds(PLOTS.filter(p => p.status === 'available').map(p => p.id)); useStore.getState().setRecOnly(false); }} aria-pressed={!!filterIds && !recOnly} className={`min-h-11 rounded border px-3 text-[13px] font-medium ${filterIds && !recOnly ? 'border-charcoal bg-charcoal text-ivory' : 'border-hairline bg-ivory/95'}`}>Available</button>
@@ -198,12 +199,12 @@ export default function Home() {
       {plot && sheet == null && (() => {
         const pipImg = imagesForPlot(plot).all[0];
         return (
-          <div className="absolute bottom-[calc(52dvh+24px)] left-4 z-30 w-[164px] landscape:bottom-[calc(env(safe-area-inset-bottom)+84px)] sm:w-[200px] [@media(orientation:landscape)_and_(max-height:520px)]:w-[148px] [@media(orientation:landscape)_and_(max-height:520px)]:bottom-[calc(env(safe-area-inset-bottom)+64px)]" style={{ animation: 'fade-in 220ms ease' }}>
+          <div className="absolute bottom-[calc(52dvh+24px)] left-4 z-30 w-[164px] max-sm:portrait:w-[116px] landscape:bottom-[calc(env(safe-area-inset-bottom)+84px)] sm:w-[200px] [@media(orientation:landscape)_and_(max-height:520px)]:w-[148px] [@media(orientation:landscape)_and_(max-height:520px)]:bottom-[calc(env(safe-area-inset-bottom)+64px)]" style={{ animation: 'fade-in 220ms ease' }}>
             <button onClick={() => router.push(`/plot/${plot.plotNumber}`)} onPointerEnter={() => router.prefetch(`/plot/${plot.plotNumber}`)} onFocus={() => router.prefetch(`/plot/${plot.plotNumber}`)} aria-label={`View Plot ${plot.plotNumber} details`} className="block w-full overflow-hidden rounded border border-hairline bg-ivory text-left shadow-sheet">
               {pipImg && <img src={pipImg.variants['828']} alt="" className="aspect-[4/3] w-full object-cover [@media(orientation:landscape)_and_(max-height:520px)]:aspect-[16/9]" />}
               <span className="block px-3 py-2">
                 <span className="font-display text-[20px] leading-none">Plot {plot.plotNumber}</span>
-                <span className="mt-0.5 block text-[12px] text-muted chip-num">{areaLabel(plot)} · {STATUS_LABEL[plot.status]}</span>
+                <span className="mt-0.5 block text-[12px] text-muted chip-num max-sm:portrait:hidden">{areaLabel(plot)} · {STATUS_LABEL[plot.status]}</span>
                 <span className="mt-0.5 block text-[12px] font-medium text-champagne">{plot.status !== 'available' ? 'See similar available plots' : 'Tap picture to view →'}</span>
               </span>
             </button>

@@ -10,7 +10,7 @@ import ZoomGallery from '@/components/gallery/ZoomGallery';
 import BuilderFooter from '@/components/ui/Footer';
 import { labelCls, WhatsAppLink } from '@/components/ui/ui';
 import FullscreenButton from '@/components/ui/FullscreenButton';
-import { sampleDimensionsForPlot } from '@/lib/sampleAmenities';
+import { drawingDimensionsForPlot } from '@/lib/dimensions';
 import { neighboursOf } from '@/lib/neighbours';
 import { loadOverridesFromServer } from '@/lib/applyOverrides';
 
@@ -64,7 +64,7 @@ export default function PlotDetail({ plot }: { plot: Plot }) {
       <Section title="Overview">
         <dl>
           <Row k="Area">{formatAreaDual(plot.areaSqFt)}</Row>
-          <Row k="Dimensions">{plot.dimensions ?? sampleDimensionsForPlot(plot.plotNumber, plot.areaSqFt)}</Row>
+          <Row k="Dimensions">{plot.dimensions ?? drawingDimensionsForPlot(plot.plotNumber)}</Row>
           <Row k="Facing">{[plot.primaryFacing, ...(plot.additionalFacings ?? [])].filter(Boolean).join(', ') || null}</Row>
           <Row k="Front road width">{plot.roadWidthFt ? `${plot.roadWidthFt} ft` : plot.roadWidthMSource ? `${plot.roadWidthMSource} m` : null}</Row>
           <Row k="Corner plot">{plot.cornerPlot ? 'Yes' : 'No'}</Row>

@@ -15,7 +15,7 @@ export default function BuilderFooter() {
       <div className="mt-5 grid gap-2.5">
         <a href={BUILDER.phoneHref} className="flex min-h-11 items-center gap-2.5"><Phone size={16} strokeWidth={1.5} /> {BUILDER.phoneDisplay}</a>
         <a href={`mailto:${BUILDER.email}`} className="flex min-h-11 items-center gap-2.5 break-all"><Mail size={16} strokeWidth={1.5} /> {BUILDER.email}</a>
-        <a href={BUILDER.mapsQuery} target="_blank" rel="noreferrer" className="flex min-h-11 items-start gap-2.5"><MapPin size={16} strokeWidth={1.5} className="mt-0.5 shrink-0" /> <span>{BUILDER.address}</span></a>
+        <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${BUILDER.name}, ${BUILDER.address}`)}`} target="_blank" rel="noreferrer" className="flex min-h-11 items-start gap-2.5"><MapPin size={16} strokeWidth={1.5} className="mt-0.5 shrink-0" /> <span>{BUILDER.address}</span></a>
         <a href={BUILDER.website} target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-2.5"><Globe size={16} strokeWidth={1.5} /> sanmitradevelopers.co.in</a>
       </div>
       <p className="mt-5 border-t border-hairline pt-4 text-[12px] leading-relaxed text-muted">
