@@ -1,13 +1,13 @@
-// Edit project details here.
+// ABC Developers PROTOTYPE site — demo data (Akkalkot Gramin layout kept as-is
+// for demonstration). Not a live sales site for any builder project.
 export default {
   name:'Akkalkot Gramin', place:'Gat No. 680/1, Akkalkot, Solapur',
-  builder:'Sanmitra Developers', phone:'+91 83088 34589', whatsapp:'918308834589',
-  email:'info@sanmitradevelopers.co.in', website:'https://sanmitradevelopers.co.in/',
-  address:'1666, near Police Headquarters, Kuchan Nagar, Datta Nagar, Sakhar Peth, Solapur, Maharashtra',
-  mapsArea:'Akkalkot, Solapur',
-  mapsLink:'https://maps.app.goo.gl/vi6VH48m1Va3Hes26',   // client-supplied site pin
+  builder:'ABC Developers', phone:'+91 99238 45003', whatsapp:'919923845003',
+  email:'', website:'',
+  address:'',
+  prototype:true,
   rera:'',         // RERA number, shown when filled
-  isDemoData:true, // set false once real availability is in layout.json
+  isDemoData:true, // prototype sample availability
 
   /* --- Site position (Phase 1). Supplied by the client, never guessed. ---
      lat/lng is where layout coordinate (0,0) sits on the ground; -z is north.
