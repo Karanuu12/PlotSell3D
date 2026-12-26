@@ -3,11 +3,9 @@ import {MapControls} from 'three/examples/jsm/controls/MapControls.js';
 import D from './layout.json';
 import C from './config.js';
 import {createImagery} from './imagery.js';
-import {t,dirWord,statusWord,setLang,initLang,uiLang} from './i18n.js';
-initLang();
 const $=s=>document.querySelector(s), P=D.plots, FT=3.28084;
 const num=n=>n.toLocaleString('en-IN'), sqft=m=>num(Math.round(m*10.7639));
-const VEC={N:[0,-1],S:[0,1],E:[1,0],W:[-1,0]};
+const DIR={N:'North',S:'South',E:'East',W:'West'}, VEC={N:[0,-1],S:[0,1],E:[1,0],W:[-1,0]};
 let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem('saved')||'[]'))}catch{}
 let filter='all',sel=null,view='above',homesOn=false,evening=false,touring=false,scene,camera,renderer,controls,fly=null,dirty=2;
 const meshes={},picks=[];
@@ -28,71 +26,56 @@ let tt;function toast(t){$('#toast').textContent=t;$('#toast').classList.add('on
 const wa=t=>`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t)}`;
 const sheet=$('#sheet');
 function open(html){sheet.innerHTML=html;sheet.classList.add('open');sheet.scrollTop=0;$('#intro').classList.add('away');$('#bottom').classList.add('away')}
-function close(){sel=null;sheetKind=null;sheet.classList.remove('open');$('#bottom').classList.remove('away');history.replaceState(null,'',location.pathname+location.search);paint()}
-const closeBtn=`<button class="sq" data-a="close" data-i18n-aria="close" aria-label="Close">✕</button>`;
-let sheetKind=null; // {type:'plot'|'area'|'about', n?, kind?, i?} — for re-render on language switch
-function sideNames(p){ // as seen standing on the front road; k = Front/Back/Left/Right key
-  return {N:['Front N','Back S','Left E','Right W'],S:['Front S','Back N','Left W','Right E'],E:['Front E','Back W','Left S','Right N'],W:['Front W','Back E','Left N','Right S']}[p.front].map(s=>s.split(' ')).filter(([,d])=>p.sides[d]).map(([k,d])=>({k,d,to:locSide(p.sides[d][0]),m:p.sides[d][1]}))}
-const locSide=s=>uiLang()==='mr'?s.replace('Neighbouring land','शेजारील जमीन').replace(/(\d+(?:\.\d+)? m) road/,'$1 रस्ता').replace(/^Plot (\d+)$/,'प्लॉट $1'):s;
+function close(){sel=null;sheet.classList.remove('open');$('#bottom').classList.remove('away');history.replaceState(null,'',location.pathname+location.search);paint()}
+const closeBtn='<button class="sq" data-a="close" aria-label="Close">✕</button>';
+function sideNames(p){ // as seen standing on the front road
+  return {N:['Front N','Back S','Left E','Right W'],S:['Front S','Back N','Left W','Right E'],E:['Front E','Back W','Left S','Right N'],W:['Front W','Back E','Left N','Right S']}[p.front].map(s=>s.split(' ')).filter(([,d])=>p.sides[d]).map(([l,d])=>({l,d,to:p.sides[d][0],m:p.sides[d][1]}))}
 function showPlot(n,keepView){
-  stopTour();const p=P[n-1];sel=p;sheetKind={type:'plot',n};if(!keepView)view='above';
+  stopTour();const p=P[n-1];sel=p;if(!keepView)view='above';
   if(location.hash!=='#plot-'+n)history[location.hash.startsWith('#plot')?'replaceState':'pushState'](null,'','#plot-'+n);
-  open(`<div class="row"><h2>${t('plotWord')} ${n}</h2><span class="sp"></span><button class="sq" data-a="prev" data-i18n-aria="prevPlot" aria-label="Previous plot">‹</button><button class="sq" data-a="next" data-i18n-aria="nextPlot" aria-label="Next plot">›</button>${closeBtn}</div>
+  open(`<div class="row"><h2>Plot ${n}</h2><span class="sp"></span><button class="sq" data-a="prev" aria-label="Previous plot">‹</button><button class="sq" data-a="next" aria-label="Next plot">›</button>${closeBtn}</div>
   <div><span class="big">${num(p.sqft)}</span> sq ft</div>
-  <div class="mute">${dirWord(p.front)} ${t('facingWord')} · ${locSide(p.sides[p.front][0])}${p.roads>1?`, ${p.roads===2?t('roadsTwo'):p.roads+' '+t('roadsMany')}`:''}</div>
-  <span class="tag">${p.status==='Available'?'● '+t('statusAvailable'):p.status==='Booked'?'◐ '+t('statusBooked'):'✕ '+t('statusSold')}${C.isDemoData?' ('+t('sample')+')':''}</span>${p.rec?`<span class="tag rec">${t('recTag')}</span>`:''}
-  <div class="seg" id="views">${[['above',t('viewAbove')],['road',t('viewRoad')],['top',t('viewTop')]].map(([k,txt])=>`<button data-v="${k}" aria-pressed="${view===k}">${txt}</button>`).join('')}</div>
-  <div class="row"><a class="btn cta" target="_blank" rel="noopener" href="${wa((uiLang()==='mr'?'नमस्कार '+C.builder+', मला प्लॉट ':'Hello '+C.builder+', I am interested in Plot ')+n+' ('+num(p.sqft)+' sq ft) at '+C.name+'. '+(uiLang()==='mr'?'कृपया तपशील पाठवा.':'Please share details.'))}">${t('askWa')}</a><a class="btn ghost" href="tel:${C.phone.replace(/ /g,'')}">${t('call')}</a><button class="ghost" data-a="save">${saved.has(n)?t('savedTag'):t('save')}</button></div>
-  <dl>${sideNames(p).map(s=>`<div><dt>${t('side'+s.k)} (${dirWord(s.d)})</dt><dd>${s.to}<br>${(s.m*FT).toFixed(1)} ft · ${s.m.toFixed(2)} m</dd></div>`).join('')}
-  <div><dt>${t('typeOnPlan')}</dt><dd>${p.type}</dd></div></dl><p class="mute">${t('disclaimer')}</p>`);
+  <div class="mute">${DIR[p.front]} facing on a ${p.sides[p.front][0]}${p.roads>1?`, roads on ${p.roads===2?'two':p.roads} sides`:''}</div>
+  <span class="tag">${p.status==='Available'?'● Available':p.status==='Booked'?'◐ Booked':'✕ Sold'}${C.isDemoData?' (sample)':''}</span>${p.rec?'<span class="tag rec">★ Recommended</span>':''}
+  <div class="seg" id="views">${[['above','Above'],['road','From the road'],['top','Top']].map(([k,t])=>`<button data-v="${k}" aria-pressed="${view===k}">${t}</button>`).join('')}</div>
+  <div class="row"><a class="btn cta" target="_blank" rel="noopener" href="${wa(`Hello ${C.builder}, I am interested in Plot ${n} (${p.sqft} sq ft) at ${C.name}. Please share details.`)}">Ask on WhatsApp</a><a class="btn ghost" href="tel:${C.phone.replace(/ /g,'')}">Call</a><button class="ghost" data-a="save">${saved.has(n)?'Saved ✓':'Save'}</button></div>
+  <dl>${sideNames(p).map(s=>`<div><dt>${s.l} (${DIR[s.d]})</dt><dd>${s.to}<br>${(s.m*FT).toFixed(1)} ft · ${s.m.toFixed(2)} m</dd></div>`).join('')}
+  <div><dt>Type on plan</dt><dd>${p.type}</dd></div></dl><p class="mute">Proposed layout, subject to final approval. Confirm sizes on the sanctioned plan before booking.</p>`);
   paint();frame(p);
 }
 function showArea(kind,i){
-  stopTour();sel=null;sheetKind={type:'area',kind,i};paint();
+  stopTour();sel=null;paint();
   const a=kind==='am'?D.amenities[i]:null, poly=a?a.poly:D.open, sqm=a?a.sqm:2170.419;
-  open(`<div class="row"><h2>${a?t('amenitySpace')+' '+a.id:t('openSpace')}</h2><span class="sp"></span>${closeBtn}</div>
-  <div><span class="big">${sqft(sqm)}</span> sq ft</div><p class="mute">${a?t('amenityDesc'):t('openDesc')}</p>`);
+  open(`<div class="row"><h2>${a?'Amenity space '+a.id:'Open space'}</h2><span class="sp"></span>${closeBtn}</div>
+  <div><span class="big">${sqft(sqm)}</span> sq ft</div><p class="mute">${a?'Marked on the plan as amenity space. Its final use is not specified yet.':'Recreational open space reserved inside the layout.'}</p>`);
   const c=centroid(poly);go([c[0]+60,65,c[1]+25],[c[0]+14,0,c[1]]);
 }
 function about(){
-  sheetKind={type:'about'};
-  const rows=[];
-  if(C.phone)rows.push(`<div><dt>${t('phone')}</dt><dd><a href="tel:${C.phone.replace(/ /g,'')}">${C.phone}</a></dd></div>`);
-  if(C.email)rows.push(`<div><dt>${t('email')}</dt><dd><a href="mailto:${C.email}">${C.email}</a></dd></div>`);
-  if(C.address)rows.push(`<div><dt>${t('office')}</dt><dd><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.builder+', '+C.address)}">${C.address}</a></dd></div>`);
-  if(C.website)rows.push(`<div><dt>${t('website')}</dt><dd><a target="_blank" rel="noopener" href="${C.website}">${C.website.replace(/^https?:\/\//,'').replace(/\/$/,'')}</a></dd></div>`);
-  if(C.rera)rows.push(`<div><dt>${t('registration')}</dt><dd>${C.rera}</dd></div>`);
   open(`<div class="row"><h2>${C.builder}</h2><span class="sp"></span>${closeBtn}</div>
-  <p class="mute">${t('aboutBlurb')}</p>
-  <p class="mute" style="margin-top:8px">${t('protoAbout')}</p>
-  <dl>${rows.join('')}</dl>
-  <p class="mute">Proposed residential layout, ${C.place}, submitted for tentative approval. Homes, trees and lighting are illustrative.${C.isDemoData?' Plot availability shown is sample data.':''}</p>
-  <button class="btn cta" id="aboutPamph" style="width:100%;margin-top:12px">${t('adTitle')}</button>`);
-  const b=$('#aboutPamph');if(b)b.onclick=openPamph;
+  <p class="mute">Real estate in Solapur since 2006, with 3,000+ satisfied customers.</p>
+  <dl><div><dt>Phone</dt><dd><a href="tel:${C.phone.replace(/ /g,'')}">${C.phone}</a></dd></div><div><dt>Email</dt><dd><a href="mailto:${C.email}">${C.email}</a></dd></div>
+  <div><dt>Office</dt><dd><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(C.builder+', '+C.address)}">${C.address}</a></dd></div>
+  <div><dt>Website</dt><dd><a target="_blank" rel="noopener" href="${C.website}">sanmitradevelopers.co.in</a></dd></div>${C.rera?`<div><dt>RERA</dt><dd>${C.rera}</dd></div>`:''}</dl>
+  <p class="mute">Proposed residential layout, ${C.place}, submitted for tentative approval. Homes, trees and lighting are illustrative.${C.isDemoData?' Plot availability shown is sample data.':''}</p>`);
 }
-function openPamph(){$('#pamphImg').src=window.__PAMPH__||'';$('#pamphImg').alt=t('pamphAlt');$('#pamph').hidden=false}
-function closePamph(){$('#pamph').hidden=true}
-let nearbyOn=false;
 function nearby(on){
-  nearbyOn=on;
   $('#nearby').hidden=!on;$('#bottom').classList.toggle('away',on);$('#intro').classList.toggle('away',on);
-  $('#credit').hidden=on;document.body.classList.toggle('nbon',on);
+  $('#credit').hidden=on;
   $('#tPlots').setAttribute('aria-pressed',!on);$('#tNear').setAttribute('aria-pressed',on);if(on){stopTour();close();$('#bottom').classList.add('away');$('#intro').classList.add('away')}
-  $('#nearby').innerHTML=`<h2>${t('nearbyTitle')}</h2><p class="mute">${t('nearbySub')}</p>`+t('nearItems').map(txt=>`<a class="item" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(txt+' near '+C.place)}">${txt}<span aria-hidden="true">↗</span></a>`).join('');
+  const where=C.siteLocation||C.mapsArea;
+  $('#nearby').innerHTML=`<h2>Nearby</h2><p class="mute">Opens Google Maps ${C.siteLocation?'around the site':'around Akkalkot town'}.</p>`+['Swami Samarth Temple','Schools','Hospitals','Shopping','Banks','Bus stand','Railway station'].map(t=>`<a class="item" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(t+' near '+where)}">${t}<span aria-hidden="true">↗</span></a>`).join('');
 }
 const match=p=>filter==='all'||(filter==='avail'&&p.status==='Available')||(filter==='rec'&&p.rec)||(filter==='saved'&&saved.has(p.n));
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const {a,v,f}=b.dataset;
   if(a==='close')close();
   else if(a==='prev'||a==='next')showPlot((sel.n-1+(a==='next'?1:102))%103+1,true);
-  else if(a==='save'){saved.has(sel.n)?saved.delete(sel.n):saved.add(sel.n);try{localStorage.setItem('saved',JSON.stringify([...saved]))}catch{}b.textContent=saved.has(sel.n)?t('savedTag'):t('save');paint()}
+  else if(a==='save'){saved.has(sel.n)?saved.delete(sel.n):saved.add(sel.n);try{localStorage.setItem('saved',JSON.stringify([...saved]))}catch{}b.textContent=saved.has(sel.n)?'Saved ✓':'Save';paint()}
   else if(v){view=v;sheet.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));frame(sel)}
-  else if(f){filter=f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));paint();toast(`${P.filter(match).length} ${t('toastPlots')}`+(f==='rec'?' '+t('toastRec'):f==='avail'?' '+(C.isDemoData?t('toastAvailSample'):t('toastAvail')):f==='saved'?' '+t('toastSaved'):''))}
+  else if(f){filter=f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));paint();toast(`${P.filter(match).length} plots`+(f==='rec'?' recommended':f==='avail'?' available'+(C.isDemoData?' (sample data)':''):f==='saved'?' saved':''))}
   else if(b.id==='brand')about();
   else if(b.id==='tPlots')nearby(false);else if(b.id==='tNear')nearby(true);
-  else if(b.id==='langBtn')setLang(uiLang()==='mr'?'en':'mr');
-  else if(b.id==='proto')openPamph();
-  else if(b.id==='bHomes'){homesOn=!homesOn;b.setAttribute('aria-pressed',homesOn);setHomes();if(homesOn)toast(t('homesToast'))}
+  else if(b.id==='bHomes'){homesOn=!homesOn;b.setAttribute('aria-pressed',homesOn);setHomes();if(homesOn)toast('Sample homes to show scale. Your home is your own design.')}
   else if(b.id==='bEve'){evening=!evening;b.setAttribute('aria-pressed',evening);setLight()}
   else if(b.id==='bTour')touring?stopTour():startTour();
   else if(b.id==='bAll'){stopTour();overview()}
@@ -172,7 +155,7 @@ function build(){
     const m=slab(p.poly,.5,0,0xffffff);m.userData={plot:p.n};picks.push(m);
     const o=line(p.poly,.56,0x8d8269);const xsz=p.poly.map(v=>v[0]),zz=p.poly.map(v=>v[1]);
     const w=Math.max(...xsz)-Math.min(...xsz),d=Math.max(...zz)-Math.min(...zz);
-    const label=text(String(p.n)+(p.status==='Available'?'':'\n'+statusWord(p.status)),p.c[0],p.c[1],Math.min(d,7)*.95,Math.min(w,8)*.7,{y:.62,size:80});
+    const label=text(String(p.n)+(p.status==='Available'?'':'\n'+p.status),p.c[0],p.c[1],Math.min(d,7)*.95,Math.min(w,8)*.7,{y:.62,size:80});
     meshes[p.n]={m,o,label};
     if(p.rec){const c=p.c,inner=p.poly.map(([x,z])=>[c[0]+(x-c[0])*.9,c[1]+(z-c[1])*.9]);
       const sh=new THREE.Shape(p.poly.map(([x,z])=>new THREE.Vector2(x,-z)));sh.holes.push(new THREE.Path(inner.map(([x,z])=>new THREE.Vector2(x,-z))));
@@ -272,7 +255,7 @@ function labels(){
   box.innerHTML=sideNames(sel).map(s=>{const[dx,dz]=VEC[s.d],x=sel.poly.map(q=>q[0]),z=sel.poly.map(q=>q[1]);
     v.set(sel.c[0]+dx*((Math.max(...x)-Math.min(...x))/2+2),1,sel.c[1]+dz*((Math.max(...z)-Math.min(...z))/2+2)).project(camera);
     const px=Math.min(innerWidth-58,Math.max(58,(v.x+1)/2*innerWidth)),py=(1-v.y)/2*innerHeight;
-    return py>60&&py<h-18&&v.z<1?`<div class="lbl ${s.k==='Front'?'f':''}" style="left:${px}px;top:${py}px"><b>${t('side'+s.k)}</b> ${s.to}<br>${(s.m*FT).toFixed(1)} ft</div>`:''}).join('');
+    return py>60&&py<h-18&&v.z<1?`<div class="lbl ${s.l==='Front'?'f':''}" style="left:${px}px;top:${py}px"><b>${s.l}</b> ${s.to}<br>${(s.m*FT).toFixed(1)} ft</div>`:''}).join('');
 }
 let tour=null;
 /* ---------- ?align: calibrate the imagery under the layout ---------- */
@@ -345,16 +328,16 @@ function setupAlign(){
   sync();
 }
 function startTour(){
-  close();nearby(false);touring=true;$('#bTour').setAttribute('aria-pressed','true');$('#bTour span').textContent=t('stop');$('#intro').classList.add('away');$('#chips').style.display='none';
+  close();nearby(false);touring=true;$('#bTour').setAttribute('aria-pressed','true');$('#bTour span').textContent='Stop';$('#intro').classList.add('away');$('#chips').style.display='none';
   const oc=centroid(D.open),n=P.filter(p=>p.status==='Available').length;
-  const stops=[[[230,130,90],[60,0,0],t('tour1',{n:P.length,min:num(Math.min(...P.map(p=>p.sqft))),max:num(Math.max(...P.map(p=>p.sqft)))})],
-    [[oc[0]+75,45,oc[1]+55],[oc[0],0,oc[1]],t('tour2',{area:sqft(2170.419)})],
-    [[60,60,95],[30,0,0],t('tour3')],
-    [[-40,40,85],[-70,0,0],t('tour4')],
-    [[-95,70,75],[-140,0,0],C.isDemoData?t('tour5a'):t('tour5b',{n})]];
-  let i=0;const step=()=>{if(i>=stops.length){stopTour();overview();return}const[p,tt,c]=stops[i++];go(p,tt);$('#cap').textContent=c;tour=setTimeout(step,4200)};step();
+  const stops=[[[230,130,90],[60,0,0],`${P.length} plots, from ${num(Math.min(...P.map(p=>p.sqft)))} to ${num(Math.max(...P.map(p=>p.sqft)))} sq ft.`],
+    [[oc[0]+75,45,oc[1]+55],[oc[0],0,oc[1]],`${sqft(2170.419)} sq ft of open space inside the layout.`],
+    [[60,60,95],[30,0,0],'Two amenity spaces are set aside on the plan.'],
+    [[-40,40,85],[-70,0,0],'Internal roads are 9 m and 12 m wide.'],
+    [[-95,70,75],[-140,0,0],C.isDemoData?'Tap any plot to see its size and sides.':`${n} plots are available now.`]];
+  let i=0;const step=()=>{if(i>=stops.length){stopTour();overview();return}const[p,t,c]=stops[i++];go(p,t);$('#cap').textContent=c;tour=setTimeout(step,4200)};step();
 }
-function stopTour(){if(!touring)return;touring=false;clearTimeout(tour);fly=null;$('#cap').textContent='';$('#bTour').setAttribute('aria-pressed','false');$('#bTour span').textContent=t('tour');$('#chips').style.display=''}
+function stopTour(){if(!touring)return;touring=false;clearTimeout(tour);fly=null;$('#cap').textContent='';$('#bTour').setAttribute('aria-pressed','false');$('#bTour span').textContent='Tour';$('#chips').style.display=''}
 let last=0;
 function loop(now=0){
   requestAnimationFrame(loop);
@@ -373,19 +356,8 @@ function loop(now=0){
 }
 (async()=>{
   try{await Promise.all([document.fonts.load('700 40px Manrope'),document.fonts.load('600 40px Fraunces')])}catch{}
-  $('#sum').textContent=t('sumLine',{n:P.length,min:num(Math.min(...P.map(p=>p.sqft))),max:num(Math.max(...P.map(p=>p.sqft)))})+(C.isDemoData?t('sumSample'):'');
+  $('#sum').textContent=`${P.length} plots from ${num(Math.min(...P.map(p=>p.sqft)))} to ${num(Math.max(...P.map(p=>p.sqft)))} sq ft. Tap any plot to see it up close.`+(C.isDemoData?' Availability shown is a sample.':'');
   try{build()}catch(e){console.error(e);$('#c').remove();$('#list').hidden=false;$('#list').innerHTML=P.map(p=>`<button>${p.n}</button>`).join('');$('#bar').style.display=$('#chips').style.display='none'}
   $('#load').remove();
   const m=location.hash.match(/plot-(\d+)/);if(m&&P[m[1]-1])showPlot(+m[1]);
 })();
-/* language switch: re-render whatever is on screen; pamphlet lightbox close */
-addEventListener('langchange',()=>{
-  $('#sum').textContent=t('sumLine',{n:P.length,min:num(Math.min(...P.map(p=>p.sqft))),max:num(Math.max(...P.map(p=>p.sqft)))})+(C.isDemoData?t('sumSample'):'');
-  $('#bTour span').textContent=touring?t('stop'):t('tour');
-  if(nearbyOn)nearby(true);
-  else if(sheetKind){const sk=sheetKind;if(sk.type==='plot')showPlot(sk.n,true);else if(sk.type==='area')showArea(sk.kind,sk.i);else if(sk.type==='about')about()}
-  if(!$('#pamph').hidden)$('#pamphImg').alt=t('pamphAlt');
-});
-$('#pamphClose').onclick=closePamph;
-$('#pamph').addEventListener('click',e=>{if(e.target.id==='pamph')closePamph()});
-addEventListener('keydown',e=>{if(e.key==='Escape')closePamph()});
